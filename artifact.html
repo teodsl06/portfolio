@@ -528,6 +528,58 @@
   }
   .linkage-ctl .lk-play:hover{border-color:var(--accent);color:var(--accent);}
 
+  /* ---- motor speed control: hero, cart simulator, free-body diagram ---- */
+  .ms-hero{display:block;width:100%;height:auto;background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;}
+  .ms-hero text{font:500 13px var(--f-mono);fill:var(--ink-3);letter-spacing:.03em;}
+  .dossier .ms-hero{max-width:24rem;}
+  .ms{margin-top:.5rem;font-size:.9rem;}
+  .ms .ms-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.3rem 0 .6rem;}
+  .ms .ms-sp{flex:1;}
+  .ms .ms-btn,.ms .ms-sel{background:var(--surface);border:1px solid var(--hair);border-radius:2px;color:var(--ink);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;padding:.35rem .6rem;cursor:pointer;}
+  .ms .ms-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .ms .ms-btn.on{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
+  .ms .ms-lg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.3rem 0;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);}
+  .ms .ms-sw{display:inline-block;width:16px;border-top:2px solid;vertical-align:middle;margin-right:.4rem;}
+  .ms .ms-cv{position:relative;}
+  .ms .ms-cv canvas{position:absolute;left:0;top:0;width:100%;height:100%;}
+  .ms .ms-panel{background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;margin-top:.5rem;}
+  .ms .ms-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem;margin-top:.7rem;}
+  .ms .ms-two .ms-panel{margin-top:0;}
+  .ms .ms-meter-h{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);}
+  .ms .ms-meter-h span:last-child{color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ms .ms-meter{position:relative;height:8px;background:var(--hair-2);border-radius:4px;overflow:hidden;margin:.35rem 0 .2rem;}
+  .ms .ms-meter i{position:absolute;left:0;top:0;bottom:0;width:0;}
+  .ms .ms-meter b{position:absolute;left:66.67%;top:0;bottom:0;width:2px;background:var(--ink);}
+  .ms .ms-meter-s{position:relative;height:1rem;font-family:var(--f-mono);font-size:.62rem;color:var(--ink-3);}
+  .ms .ms-meter-s span{position:absolute;top:0;}
+  .ms .ms-meter-s span:nth-child(1){left:0;}
+  .ms .ms-meter-s span:nth-child(2){left:66.67%;transform:translateX(-50%);}
+  .ms .ms-meter-s span:nth-child(3){right:0;}
+  .ms .ms-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin-top:.45rem;}
+  .ms .ms-cards div{background:var(--surface-2);border:1px solid var(--hair-2);border-radius:2px;padding:.4rem .55rem;}
+  .ms .ms-cards span{display:block;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);}
+  .ms .ms-cards b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ms .ms-cards small{font-family:var(--f-mono);font-weight:400;font-size:.66rem;color:var(--ink-3);}
+  .ms .ms-bad{color:var(--accent);}
+  .ms .ms-verdict{margin:.8rem 0 0;padding:.55rem .75rem;border-left:3px solid var(--c-ais);background:var(--surface-2);color:var(--ink);font-size:.88rem;line-height:1.5;}
+  .ms .ms-verdict.warn{border-left-color:var(--c-echo);}
+  .ms .ms-verdict.bad{border-left-color:var(--accent);}
+  .ms .ms-info{margin:.45rem 0 0;font-size:.82rem;color:var(--ink-3);line-height:1.5;}
+  .ms .ms-ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem 1.3rem;margin-top:.9rem;}
+  .ms .ms-ctl{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--ink-3);}
+  .ms .ms-ctl > span{display:flex;justify-content:space-between;gap:.5rem;}
+  .ms .ms-ctl output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .ms .ms-ctl input{width:100%;margin:.35rem 0 0;accent-color:var(--accent);}
+  .ms .ms-ctl small{display:block;font-size:.64rem;color:var(--ink-3);margin-top:.1rem;}
+  .ms .ms-chk{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-2);cursor:pointer;}
+  .ms .ms-chk input{accent-color:var(--accent);}
+  .ms .fbd-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(20.6rem,1fr));gap:.8rem;margin-top:.6rem;}
+  .ms .fbd-row svg{display:block;width:100%;max-width:20.6rem;height:auto;background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;}
+  .ms .fbd-row text{font-family:var(--f-mono);font-size:11px;fill:var(--ink-2);}
+  .ms .fbd-row .tp{fill:var(--ink);}
+  .ms .fbd-row .tm{fill:var(--ink-3);}
+  .more pre.eq{font-family:var(--f-mono);font-size:.8rem;line-height:1.6;background:var(--surface-2);border:1px solid var(--hair-2);border-radius:2px;padding:.5rem .7rem;margin:.5rem 0 0;color:var(--ink);overflow-x:auto;white-space:pre;}
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;}
   }
@@ -588,6 +640,7 @@
           <a class="contact build" href="#firebird" data-tgt="firebird" data-id="T06" data-x="459.7" data-y="454.2" data-brg="134" data-name="Firebird cooling controller" data-meta="Custom PCB · 2025" aria-label="T06, Firebird cooling controller: Custom PCB · 2025"><g transform="translate(459.7 454.2)"><circle class="echo" r="18"/><circle class="ring" r="15"/><circle class="sym" r="6.5"/><text class="lbl" x="-15" y="4.4" text-anchor="end"><tspan class="lid">T06</tspan><tspan class="nm"> FIREBIRD</tspan></text><circle class="hit" r="20"/></g></a>
           <a class="contact course" href="#sticker-cutter" data-tgt="sticker-cutter" data-id="T07" data-x="253" data-y="369.6" data-brg="214" data-name="Cartesian sticker cutter" data-meta="ME 360 team build · Fall 2026" aria-label="T07, Cartesian sticker cutter: ME 360 team build · Fall 2026"><g transform="translate(253 369.6)"><circle class="echo" r="18"/><circle class="ring" r="15"/><rect class="sym" x="-5.3" y="-5.3" width="10.6" height="10.6" transform="rotate(45)"/><text class="lbl" x="-15" y="4.4" text-anchor="end"><tspan class="lid">T07</tspan><tspan class="nm"> STICKER CUTTER</tspan></text><circle class="hit" r="20"/></g></a>
           <a class="contact course" href="#door-linkage" data-tgt="door-linkage" data-id="T08" data-x="241" data-y="319.2" data-brg="252" data-name="Container-door linkage" data-meta="ME 360 four-bar · Nov 2026" aria-label="T08, Container-door linkage: ME 360 four-bar · Nov 2026"><g transform="translate(241 319.2)"><circle class="echo" r="18"/><circle class="ring" r="15"/><rect class="sym" x="-5.3" y="-5.3" width="10.6" height="10.6" transform="rotate(45)"/><text class="lbl" x="-15" y="4.4" text-anchor="end"><tspan class="lid">T08</tspan><tspan class="nm"> DOOR LINKAGE</tspan></text><circle class="hit" r="20"/></g></a>
+          <a class="contact course" href="#motor-speed" data-tgt="motor-speed" data-id="T09" data-x="275.6" data-y="345.9" data-brg="208" data-name="Motor speed control" data-meta="ME 360 cart + SolidWorks Motion · Dec 2026" aria-label="T09, Motor speed control: ME 360 cart + SolidWorks Motion · Dec 2026"><g transform="translate(275.6 345.9)"><circle class="echo" r="18"/><circle class="ring" r="15"/><rect class="sym" x="-5.3" y="-5.3" width="10.6" height="10.6" transform="rotate(45)"/><text class="lbl" x="15" y="4.4" text-anchor="start"><tspan class="lid">T09</tspan><tspan class="nm"> MOTOR SPEED</tspan></text><circle class="hit" r="20"/></g></a>
           <a class="contact ownship" href="#about" data-tgt="about" data-id="OWN" data-x="300" data-y="300" data-brg="0" data-name="Teodoro Leite" data-meta="Own ship · BU mechanical / aerospace ’28" aria-label="Own ship, Teodoro Leite: Boston University, mechanical and aerospace engineering, class of 2028"><g transform="translate(300 300)"><circle class="ring" r="15"/><circle class="os" r="5.5"/><line class="os" x1="0" y1="-5.5" x2="0" y2="-24"/><text class="lbl" x="0" y="22" text-anchor="middle"><tspan class="nm">OWN SHIP</tspan></text><circle class="hit" r="18"/></g></a>
           <g class="acq" id="acq" transform="translate(300 300)"><g class="acq-b"><path d="M-16 -9V-16H-9M9 -16H16V-9M16 9V16H9M-9 16H-16V9"/></g></g>
           </svg>
@@ -608,6 +661,7 @@
         <li><a href="#firebird" data-tgt="firebird" class="build"><b>T06</b><span class="tn">Firebird cooling controller</span><span class="tk">Build</span><span class="tm">2025</span></a></li>
         <li><a href="#sticker-cutter" data-tgt="sticker-cutter" class="course"><b>T07</b><span class="tn">Cartesian sticker cutter</span><span class="tk">ME 360</span><span class="tm">Fall 2026</span></a></li>
         <li><a href="#door-linkage" data-tgt="door-linkage" class="course"><b>T08</b><span class="tn">Container-door linkage</span><span class="tk">ME 360</span><span class="tm">Nov 2026</span></a></li>
+        <li><a href="#motor-speed" data-tgt="motor-speed" class="course"><b>T09</b><span class="tn">Motor speed control</span><span class="tk">ME 360</span><span class="tm">Dec 2026</span></a></li>
       </ol>
     </div>
   </section>
@@ -743,10 +797,151 @@
 
   <section class="wrap" id="builds">
     <div class="sec-head">
-      <p class="eyebrow">five builds &middot; two of them from ME&nbsp;360 this fall</p>
+      <p class="eyebrow">six builds &middot; three of them from ME&nbsp;360 this fall</p>
       <h2>Builds</h2>
     </div>
     <div class="cards">
+
+      <article class="card" id="motor-speed">
+        <figure class="shot">
+          <svg class="ms-hero" viewBox="0 0 280 170" role="img" aria-label="Side view of the cart carrying the upright bar. Its weight acts down at the center of mass and the push from speeding up acts backward. Past the limit the bar pivots on its back edge, shown as a dashed outline tipping back.">
+            <line class="lk-ground" x1="10" y1="150" x2="270" y2="150"/>
+            <rect x="132" y="22" width="16" height="100" transform="rotate(-16 132 122)" style="fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3"/>
+            <rect x="132" y="22" width="16" height="100" style="fill:var(--water);stroke:var(--ink-2);stroke-width:1.4"/>
+            <rect x="92" y="122" width="96" height="6" style="fill:var(--ink-2)"/>
+            <circle class="lk-pin" cx="112" cy="138" r="12"/>
+            <circle class="lk-pin" cx="168" cy="138" r="12"/>
+            <line x1="140" y1="72" x2="140" y2="104" style="stroke:var(--link-a);stroke-width:2.5"/>
+            <polygon points="140,112 135.5,103 144.5,103" style="fill:var(--link-a)"/>
+            <line x1="140" y1="72" x2="110" y2="72" style="stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 3"/>
+            <polygon points="102,72 111,67.5 111,76.5" style="fill:var(--accent)"/>
+            <circle cx="140" cy="72" r="3.5" style="fill:var(--ink)"/>
+            <circle cx="132" cy="122" r="4" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+            <line x1="200" y1="34" x2="246" y2="34" style="stroke:var(--ink-3);stroke-width:1.5"/>
+            <polygon points="254,34 245,29.5 245,38.5" style="fill:var(--ink-3)"/>
+            <text x="200" y="26">accel a</text>
+            <text x="152" y="100">W</text>
+            <text x="98" y="62" text-anchor="middle">m·a</text>
+            <text x="270" y="166" text-anchor="end">tips past g·w/h = 32.2 in/s²</text>
+          </svg>
+          <figcaption>Speed up too hard and the bar pivots on its back edge.</figcaption>
+        </figure>
+        <p class="when">Dec 2026 &middot; ENG ME 360 &middot; individual</p>
+        <h3>Motor speed control</h3>
+        <p>A cart has to carry a free-standing 12&nbsp;in aluminum bar 10&nbsp;ft and back as fast as possible, and nothing holds the bar down but its own weight. I worked out where it tips, modeled the cart in SolidWorks Motion, and turned the result into a speed profile for the motor.</p>
+        <ul>
+          <li>Derived the tipping limit from a free-body diagram: past <b>g&middot;w/h = 32.2&nbsp;in/s&sup2;</b> (0.08&nbsp;g) the front edge lifts, whatever the bar weighs.</li>
+          <li>Modeled the cart in <b>Onshape</b> and ran it in <b>SolidWorks Motion</b>, with the bar held by a set of mates that has no redundant constraints, so the force under each edge of the bar reads directly.</li>
+          <li>My 4&nbsp;in wheels cap the cart at 50.3&nbsp;in/s, so my run is a trapezoid profile: <b>7.90&nbsp;s</b> round trip. Turning the bar 45&deg; and matching the wheels gets it to 6.50&nbsp;s.</li>
+        </ul>
+        <div class="more" hidden>
+          <h4>Try it</h4>
+          <div class="ms" data-motorsim>
+            <div class="ms-row">
+              <button type="button" class="ms-btn" data-ms="p-mine">My build</button>
+              <button type="button" class="ms-btn" data-ms="p-ideal">Ideal wheels</button>
+              <button type="button" class="ms-btn" data-ms="p-max">Maxed out: diagonal</button>
+              <span class="ms-sp"></span>
+              <button type="button" class="ms-btn" data-ms="play" aria-pressed="true">Pause</button>
+              <button type="button" class="ms-btn" data-ms="replay">Replay</button>
+              <select class="ms-sel" data-ms="speed" aria-label="Playback speed"><option value="1">1&times;</option><option value="0.5">0.5&times;</option><option value="0.25">0.25&times;</option></select>
+            </div>
+            <div class="ms-lg"><span><i class="ms-sw" style="border-color:var(--link-a)"></i>Your settings</span><span data-ms="lg-ghost"><i class="ms-sw" style="border-color:var(--ink-3);border-top-style:dashed"></i><span data-ms="lg-ghost-t">Ghost: my build</span></span></div>
+            <div class="ms-cv" style="height:112px"><canvas data-ms="track" role="img" aria-label="Track view: your cart and a ghost of my build running 10 feet and back."></canvas></div>
+            <div class="ms-cv ms-panel" style="height:240px"><canvas data-ms="cam" role="img" aria-label="Close-up of the cart and bar. A dashed line from the bar's center of mass shows where its weight lands; outside the base, the bar tips."></canvas></div>
+            <div class="ms-two">
+              <div class="ms-cv ms-panel" style="height:150px"><canvas data-ms="top" role="img" aria-label="Top view of the bar's footprint and the lever it tips about."></canvas></div>
+              <div>
+                <div class="ms-meter-h"><span>Tip meter</span><span data-ms="tm">0%</span></div>
+                <div class="ms-meter"><i data-ms="tm-bar"></i><b></b></div>
+                <div class="ms-meter-s"><span>0%</span><span>limit</span><span>150%</span></div>
+                <div class="ms-cards">
+                  <div><span>Round trip</span><b data-ms="m-t"></b></div>
+                  <div><span>Tip limit</span><b data-ms="m-l"></b></div>
+                  <div><span>Motor top speed</span><b data-ms="m-v"></b></div>
+                  <div><span>Ideal wheel</span><b data-ms="m-i"></b></div>
+                </div>
+              </div>
+            </div>
+            <div class="ms-verdict" data-ms="verdict" aria-live="polite"></div>
+            <div class="ms-info" data-ms="info"></div>
+            <div class="ms-ctls">
+              <label class="ms-ctl"><span>Wheel diameter <output data-ms="o-D"></output></span><input type="range" data-ms="i-D" min="2" max="8" step="any"></label>
+              <label class="ms-ctl"><span>Motor top speed <output data-ms="o-R"></output></span><input type="range" data-ms="i-R" min="100" max="400" step="1"></label>
+              <label class="ms-ctl"><span>Acceleration <output data-ms="o-A"></output></span><input type="range" data-ms="i-A" min="5" max="100" step="0.01"></label>
+              <label class="ms-ctl"><span>Trip distance <output data-ms="o-L"></output></span><input type="range" data-ms="i-L" min="5" max="10" step="0.1"></label>
+              <label class="ms-ctl"><span>Bar rotation <output data-ms="o-Rot"></output></span><input type="range" data-ms="i-Rot" min="0" max="45" step="1"></label>
+              <label class="ms-ctl"><span>Bar height <output data-ms="o-H"></output></span><input type="range" data-ms="i-H" min="6" max="18" step="0.5"></label>
+              <label class="ms-ctl"><span>Bar weight <output data-ms="o-W"></output></span><input type="range" data-ms="i-W" min="0.1" max="2" step="0.01"><small>Moves the forces, not the limit</small></label>
+            </div>
+            <div class="ms-row" style="margin-top:.8rem">
+              <button type="button" class="ms-btn" data-ms="lim">Set accel to the limit</button>
+              <button type="button" class="ms-btn" data-ms="rand">Random trial distance</button>
+              <label class="ms-chk"><input type="checkbox" data-ms="ghost" checked> Ghost</label>
+              <label class="ms-chk"><input type="checkbox" data-ms="drag"> Air drag (rough)</label>
+            </div>
+            <div class="ms-lg" style="margin-top:.6rem"><span><i class="ms-sw" style="border-color:var(--link-a)"></i>Your speed</span><span><i class="ms-sw" style="border-color:var(--ink-3);border-top-style:dashed"></i>Ghost speed</span><span><i class="ms-sw" style="border-color:var(--c-ais)"></i>Front support</span><span><i class="ms-sw" style="border-color:var(--c-echo);border-top-style:dashed"></i>Back support</span><span>Shaded below zero: that edge lifts</span></div>
+            <div class="ms-cv" style="height:240px"><canvas data-ms="plot" role="img" aria-label="Speed and the bar's front and back support forces over the run.">Speed and the bar's front and back support forces over the run.</canvas></div>
+          </div>
+
+          <h4>The limit</h4>
+          <p>When the cart speeds up, the bar gets pushed backward at its center of mass, 6&nbsp;in up. Gravity holds it down with a lever only 0.5&nbsp;in long, half the bar&rsquo;s width. Setting those two moments equal gives the most the cart can accelerate: g&nbsp;&times;&nbsp;0.5&nbsp;/&nbsp;6 = 32.17&nbsp;in/s&sup2;, about 0.08&nbsp;g. I checked it in SolidWorks Motion, where a linear motor drives the platform at a set acceleration while I read the force under each edge of the bar.</p>
+
+          <h4>My build</h4>
+          <p>I went with 4&nbsp;in wheels. At the motor&rsquo;s 240&nbsp;rpm, that caps the cart at 50.3&nbsp;in/s. The fastest possible run speeds up at the limit for the first half and brakes at the limit for the second half, which needs a 62.1&nbsp;in/s peak. My wheels can&rsquo;t get there, so my run speeds up for 1.56&nbsp;s, cruises for 0.82&nbsp;s, then brakes. I ran that profile in SolidWorks as a rotary motor on one wheel: <b>7.90&nbsp;s round trip</b>. Wheels of 4.94&nbsp;in would hit the ideal profile and save 0.17&nbsp;s.</p>
+
+          <h4>Maxed out</h4>
+          <p>The biggest free gain is turning the bar 45&deg; so a corner faces forward. It then tips over a corner instead of an edge, and that corner sits 0.71&nbsp;in from the center instead of 0.5&nbsp;in. Gravity gets a 41% longer lever, so the limit climbs to 45.5&nbsp;in/s&sup2;. Turning the bar alone takes my cart from 7.90&nbsp;s to 6.98&nbsp;s. With 5.88&nbsp;in wheels to match, the round trip drops to 6.50&nbsp;s.</p>
+
+          <h4>Free-body diagram</h4>
+          <div class="ms" data-fbd-root>
+            <div class="ms-row">
+              <button type="button" class="ms-btn on" data-fbd="sq">Square</button>
+              <button type="button" class="ms-btn" data-fbd="di">Diagonal</button>
+              <button type="button" class="ms-btn" data-fbd="lim">Jump to the limit</button>
+            </div>
+            <div class="ms-ctls" style="margin-top:.4rem">
+              <label class="ms-ctl"><span>Cart acceleration <output data-fbd="ao"></output></span><input type="range" data-fbd="a" min="0" max="60" step="0.01" value="20"></label>
+              <label class="ms-ctl"><span>Bar weight <output data-fbd="wo"></output></span><input type="range" data-fbd="w" min="0.1" max="2" step="0.01" value="0.51"></label>
+            </div>
+            <div class="fbd-row">
+              <svg data-fbd="L" viewBox="0 0 330 410" role="img" aria-label="Free-body diagram of the bar: weight, the two support forces, friction and the push from accelerating."></svg>
+              <svg data-fbd="R" viewBox="0 0 330 410" role="img" aria-label="Holding and tipping moments about the back edge, support forces against acceleration, and the tipping lever against bar rotation."></svg>
+            </div>
+            <div class="ms-verdict" data-fbd="st" aria-live="polite"></div>
+          </div>
+          <p>Four real forces act on the bar: its weight W at the center of mass, an upward push from the platform at each bottom edge (N&nbsp;front and N&nbsp;back), and friction f along the base. Friction is the only thing pulling the bar forward with the cart. While the cart speeds up at a, the bar has to speed up with it without rotating:</p>
+<pre class="eq">vertical     N front + N back = W
+horizontal   f = m·a
+moments      (N back − N front) × w/2 = f × h/2</pre>
+          <p>Solving those:</p>
+<pre class="eq">N front = (W/2)(1 − a·h / (g·w))
+N back  = (W/2)(1 + a·h / (g·w))</pre>
+          <p>Speeding up shifts weight from the front edge to the back edge. The platform can push but can&rsquo;t pull, so N&nbsp;front can&rsquo;t go below zero. Setting it to zero gives the max:</p>
+<pre class="eq">a max = g·w / h = 386.09 × 1 / 12 = 32.17 in/s²   (0.083 g)</pre>
+          <p><b>Why the weight cancels.</b> Every term carries the bar&rsquo;s mass, since W&nbsp;=&nbsp;m&middot;g and f&nbsp;=&nbsp;m&middot;a. Divide it out and a&nbsp;max&nbsp;=&nbsp;g&middot;w/h has no mass left in it. A steel bar of the same shape tips at the same acceleration. Its forces are bigger, and so is everything holding it down.</p>
+          <p><b>The pivot view.</b> At the limit, the back edge becomes the pivot. Gravity holds the bar down with W&nbsp;&times;&nbsp;w/2, and the acceleration tips it with m&middot;a&nbsp;&times;&nbsp;h/2. They balance when m&middot;a&middot;(h/2)&nbsp;=&nbsp;m&middot;g&middot;(w/2), which is the same answer with m on both sides.</p>
+          <p><b>Friction check.</b> The bar slides instead of tipping only if friction can&rsquo;t supply m&middot;a. That would need a grip coefficient under a/g: 0.083 at the square limit, or 0.118 turned diagonal. Normal surfaces grip harder than that, so the bar tips before it slides.</p>
+          <p><b>Finding the best angle.</b> Turn the bar by &theta; and the farthest-back point of its footprint sits d(&theta;)&nbsp;=&nbsp;(w/2)(cos&nbsp;&theta;&nbsp;+&nbsp;sin&nbsp;&theta;) behind the center. Setting d&prime;(&theta;)&nbsp;=&nbsp;0 gives tan&nbsp;&theta;&nbsp;=&nbsp;1, so &theta;&nbsp;=&nbsp;45&deg;. That makes d&nbsp;=&nbsp;w/&radic;2&nbsp;=&nbsp;0.71&nbsp;in, and a&nbsp;max&nbsp;=&nbsp;&radic;2&middot;g&middot;w/h&nbsp;=&nbsp;45.50&nbsp;in/s&sup2;.</p>
+          <p><b>Finding the fastest run.</b> With a fixed distance and a capped acceleration, the fastest move speeds up at the limit for half the distance and brakes at the limit for the other half. For half the distance, L/2&nbsp;=&nbsp;&frac12;&middot;a&middot;t&sup2; gives t&nbsp;=&nbsp;&radic;(L/a). So one way takes 2&radic;(L/a) and the peak speed is &radic;(a&middot;L): 62.13&nbsp;in/s and a 7.73&nbsp;s round trip for the square bar, 73.89&nbsp;in/s and 6.50&nbsp;s for the diagonal.</p>
+          <p><b>Finding the wheel size.</b> At 240&nbsp;rpm the motor turns 4 times a second, and each turn moves the cart &pi;&middot;D. So D&nbsp;=&nbsp;v&nbsp;peak&nbsp;/&nbsp;4&pi;: 4.94&nbsp;in for the square bar, 5.88&nbsp;in for the diagonal. Smaller wheels cap the speed at 4&pi;&middot;D and add a cruise, so one way takes L/v&nbsp;+&nbsp;v/a. With my 4&nbsp;in wheels: 120/50.27&nbsp;+&nbsp;50.27/32.17&nbsp;=&nbsp;3.95&nbsp;s one way, 7.90&nbsp;s round trip.</p>
+
+          <h4>What doesn&rsquo;t matter</h4>
+          <ul>
+            <li><b>The bar&rsquo;s weight.</b> Gravity and the push both scale with mass, so it cancels out. The weight slider changes the forces, but the limit stays put.</li>
+            <li><b>Top speed by itself.</b> Cruising puts no load on the bar. Only speeding up and slowing down do.</li>
+            <li><b>The cart&rsquo;s size and weight.</b> The bar only feels how hard the platform accelerates. The cart&rsquo;s 5.5&nbsp;in wheelbase keeps it planted long after the bar would go.</li>
+            <li><b>Friction.</b> The bar only slides if the grip coefficient is under 0.08 (0.12 turned diagonal). Any normal surface grips harder than that.</li>
+          </ul>
+
+          <h4>What SolidWorks leaves out: air</h4>
+          <p>The motion study has no air. At top speed, drag on the bar adds about 6% to the push on my build and about 12% on the maxed-out version. That&rsquo;s enough to tip a run sitting exactly at the limit, so the real cart needs to run a few percent under it. Tick &ldquo;Air drag&rdquo; in the simulator to see it happen.</p>
+
+          <h4>How the simulator works</h4>
+          <p>The cart follows the same speed profile I gave the motor in SolidWorks. At every instant, it compares the push on the bar with gravity&rsquo;s hold. Once the push wins, it lets the bar pivot on its edge and steps the motion forward in time, so you can see whether it tips over or rocks back down.</p>
+        </div>
+        <button type="button" class="btn open-file" data-open="motor-speed">Simulator &amp; free-body diagram &rarr;</button>
+      </article>
 
       <article class="card" id="sticker-cutter">
         <figure class="shot">
@@ -1145,6 +1340,418 @@
     }
     each(doc.querySelectorAll('[data-linkage]'), Linkage);
 
+    /* ---------- motor speed control: cart simulator + free-body diagram (built in the dossier) ---------- */
+    // Bar: 1 in square 8020-1010, 12 in tall, 0.51 lb. Lengths in inches, g in in/s^2.
+    var MS = { G: 386.09, BW: 1, RHO: 1.204, CD: 1.4 };
+    var msScratch = doc.createElement('canvas').getContext('2d');
+    function msLever(r) { var q = r * Math.PI / 180; return MS.BW / 2 * (Math.cos(q) + Math.sin(q)); }
+    function msLim(r, h) { return MS.G * msLever(r) / (h / 2); }
+    function msFl2(x) { return Math.floor(x * 100 + 1e-9) / 100; }
+    function msDstar(a, L, rpm) { return Math.sqrt(a * L) * 60 / (Math.PI * rpm); }
+    function msRgba(col, al) {
+      msScratch.fillStyle = '#000'; msScratch.fillStyle = col;
+      var s = msScratch.fillStyle, r, g, b;
+      if (s.charAt(0) === '#') { r = parseInt(s.slice(1, 3), 16); g = parseInt(s.slice(3, 5), 16); b = parseInt(s.slice(5, 7), 16); }
+      else { var m = s.match(/[\d.]+/g) || [0, 0, 0]; r = +m[0]; g = +m[1]; b = +m[2]; }
+      return 'rgba(' + r + ',' + g + ',' + b + ',' + al + ')';
+    }
+    // Speed profile: accelerate at a, cruise if the motor tops out, brake, and the same back.
+    function msProf(a, vcap, L) {
+      var vt = Math.sqrt(a * L), vp, tc, tri;
+      if (vcap >= vt) { vp = vt; tc = 0; tri = true; } else { vp = vcap; tc = (L - vp * vp / a) / vp; tri = false; }
+      var tr = vp / a, T = 2 * tr + tc;
+      return { a: a, L: L, vp: vp, vt: vt, tr: tr, tc: tc, T: T, total: 2 * T, tri: tri };
+    }
+    function msKin(p, t) {
+      var a = p.a, vp = p.vp, tr = p.tr, tc = p.tc;
+      if (t <= 0 || t >= p.total) return { x: 0, v: 0, acc: 0 };
+      var t1 = tr, t2 = tr + tc, t3 = t2 + 2 * tr, t4 = t3 + tc, x1 = 0.5 * a * tr * tr, s;
+      if (t < t1) return { x: 0.5 * a * t * t, v: a * t, acc: a };
+      if (t < t2) return { x: x1 + vp * (t - t1), v: vp, acc: 0 };
+      var x2 = x1 + vp * tc;
+      if (t < t3) { s = t - t2; return { x: x2 + vp * s - 0.5 * a * s * s, v: vp - a * s, acc: -a }; }
+      if (t < t4) return { x: x2 - vp * (t - t3), v: -vp, acc: 0 };
+      s = t - t4; return { x: x1 - vp * s + 0.5 * a * s * s, v: -vp + a * s, acc: a };
+    }
+    // Rough air drag on the bar, as an extra acceleration-equivalent push (in/s^2).
+    function msDrag(v, c) {
+      if (!c.drag || !v) return 0;
+      var q = c.rot * Math.PI / 180, vm = v * 0.0254;
+      var A = (Math.cos(q) + Math.sin(q)) * MS.BW * c.h * 0.0254 * 0.0254;
+      return (v > 0 ? 1 : -1) * 0.5 * MS.RHO * vm * vm * MS.CD * A / (c.w * 0.45359237) / 0.0254;
+    }
+    // Run the profile and integrate the bar's tilt about whichever edge it pivots on.
+    function msRun(c) {
+      var G = MS.G, vcap = c.rpm / 60 * Math.PI * c.D, p = msProf(c.a, vcap, c.L), d = msLever(c.rot), hc = c.h / 2;
+      var r = Math.sqrt(d * d + hc * hc), phi = Math.atan2(d, hc), Ip = (c.h * c.h + MS.BW * MS.BW) / 12 + r * r, k = r / Ip, lim = G * d / hc;
+      var n = Math.ceil((p.total + 0.8) * 1000) + 2, th = new Float32Array(n);
+      var q = 0, w = 0, tt = 0, ts = null, tf = null, tdir = 0, peak = 0, sub = 5, dt = 0.001 / sub;
+      for (var i = 0; i < n; i++) {
+        th[i] = q;
+        for (var j = 0; j < sub; j++) {
+          var st = msKin(p, tt), ae = st.acc + msDrag(st.v, c);
+          if (Math.abs(ae) > peak) peak = Math.abs(ae);
+          if (tf === null) {
+            var al = 0;
+            if (q === 0 && w === 0) {
+              if (ae > lim) al = k * (ae * Math.cos(phi) - G * Math.sin(phi));
+              else if (ae < -lim) al = k * (ae * Math.cos(phi) + G * Math.sin(phi));
+            } else if (q > 0) al = k * (ae * Math.cos(phi - q) - G * Math.sin(phi - q));
+            else al = k * (ae * Math.cos(phi + q) + G * Math.sin(phi + q));
+            if (al !== 0 || w !== 0) {
+              if (ts === null) { ts = tt; tdir = al > 0 ? 1 : -1; }
+              w += al * dt; var pq = q; q += w * dt;
+              if ((pq > 0 && q <= 0) || (pq < 0 && q >= 0)) { q = 0; w = 0; }
+              if (Math.abs(q) >= Math.PI / 2) { q = (q > 0 ? 1 : -1) * Math.PI / 2; w = 0; tf = tt; }
+            }
+          }
+          tt += dt;
+        }
+      }
+      return { c: c, p: p, vcap: vcap, d: d, lim: lim, th: th, ts: ts, tf: tf, tdir: tdir, peak: peak };
+    }
+
+    function MotorSim(root) {
+      var G = MS.G, TAU = Math.PI * 2;
+      function q(k) { return root.querySelector('[data-ms="' + k + '"]'); }
+      var S = { D: 4, rpm: 240, a: 32.17, L: 120, rot: 0, h: 12, w: 0.51, ghost: true, drag: false };
+      var sim = null, gsim = null, t = 0, playing = !reduce, last = 0, spd = 1, preset = null;
+      var P = null, palAt = -1e9, dirty = true, slow = false, raf = 0, visible = false, io = null, gone = false;
+
+      function thAt(s, tt) { return s.th[Math.max(0, Math.min(s.th.length - 1, Math.round(tt * 1000)))]; }
+      function aeAt(s, tt) { var k = msKin(s.p, tt); return k.acc + msDrag(k.v, s.c); }
+      function pal() {
+        var cs = getComputedStyle(root);
+        function v(n, f) { var x = cs.getPropertyValue(n).trim(); return x || f; }
+        var acc = v('--accent', '#AE0F60'), blue = v('--link-a', '#2D5BD0');
+        return { ink: v('--ink', '#0E2029'), ink2: v('--ink-2', '#4C646E'), mut: v('--ink-3', '#7B929B'),
+          grid: v('--hair-2', '#DEE8EB'), axis: v('--hair', '#C3D2D7'), surf: v('--surface', '#FFFFFF'),
+          blue: blue, blueT: msRgba(blue, 0.16), acc: acc, accT: msRgba(acc, 0.14),
+          teal: v('--c-ais', '#0B7F86'), amber: v('--c-echo', '#9A5B00'), mono: v('--f-mono', 'monospace') };
+      }
+      function fit(c) {
+        var r = c.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        var w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(r.height)), W = Math.round(w * dpr), H = Math.round(h * dpr);
+        if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+        var ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+        ctx.setLineDash([]); ctx.lineWidth = 1; ctx.font = '11px ' + P.mono;
+        return { ctx: ctx, w: w, h: h };
+      }
+      function ln(ctx, a, b, c, d) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+      function dot(ctx, x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+
+      function drawTrack() {
+        var f = fit(q('track')), ctx = f.ctx, w = f.w, padL = 6, padR = 66, x0 = -12, x1 = S.L + 18;
+        var sx = (w - padL - padR) / (x1 - x0);
+        function X(x) { return padL + (x - x0) * sx; }
+        ctx.textBaseline = 'middle';
+        var lanes = [{ s: sim, y: S.ghost ? 60 : 92, col: P.blue }];
+        if (S.ghost) lanes.push({ s: gsim, y: 104, col: P.mut });
+        lanes.forEach(function (o) {
+          var y = o.y, s = o.s;
+          ctx.strokeStyle = P.mut; ctx.lineWidth = 1; ln(ctx, X(x0), y, X(x1), y);
+          ctx.setLineDash([3, 3]); ctx.strokeStyle = P.axis; ln(ctx, X(0), y, X(0), y - 40); ln(ctx, X(S.L), y, X(S.L), y - 40); ctx.setLineDash([]);
+          var k = msKin(s.p, t), th = thAt(s, t), cx = X(k.x), rr = 2.5 + s.c.D * 0.5, fallen = s.tf !== null && t >= s.tf, tip = th !== 0;
+          ctx.strokeStyle = P.ink2; ctx.lineWidth = 1.4;
+          [-10, 10].forEach(function (dx) { ctx.beginPath(); ctx.arc(cx + dx, y - rr, rr, 0, TAU); ctx.stroke(); });
+          ctx.fillStyle = P.mut; ctx.fillRect(cx - 15, y - 2 * rr - 3, 30, 3);
+          var len = 26 * s.c.h / 12, by = y - 2 * rr - 3;
+          ctx.strokeStyle = (fallen || tip) ? P.acc : o.col; ctx.lineWidth = 4; ctx.lineCap = 'round';
+          ln(ctx, cx, by, cx - Math.sin(th) * len, by - Math.cos(th) * len); ctx.lineCap = 'butt'; ctx.lineWidth = 1;
+          var txt, col = P.ink2;
+          if (s.tf !== null && t >= s.ts) { txt = 'tipped'; col = P.acc; }
+          else if (t >= s.p.total) { txt = s.p.total.toFixed(2) + ' s'; col = P.ink; }
+          else txt = t.toFixed(2) + ' s';
+          ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.fillText(txt, w - padR + 8, y - 8);
+        });
+        ctx.fillStyle = P.mut; ctx.textAlign = 'left'; ctx.fillText('start', X(0) + 4, 9);
+        ctx.textAlign = 'right'; ctx.fillText((S.L / 12).toFixed(1) + ' ft', X(S.L) - 4, 9);
+      }
+      function drawCam() {
+        var f = fit(q('cam')), ctx = f.ctx, w = f.w, h = f.h, s = sim, c = s.c, k = msKin(s.p, t), th = thAt(s, t), ae = aeAt(s, t);
+        var R = c.D / 2, WB = Math.max(5.5, c.D + 0.6), PL = WB + 2.5, top = R + 0.25, d = s.d, hh = c.h;
+        var sc = Math.min(16, (h - 48) / (top + hh + 0.6), (w / 2 - 10) / (hh + d + 0.6)), gy = h - 26, cx = w / 2;
+        function X(x) { return cx + (x - k.x) * sc; }
+        function Y(y) { return gy - y * sc; }
+        ctx.textBaseline = 'alphabetic';
+        var fa = Math.max(-12, k.x - cx / sc - 2), fb = Math.min(S.L + 18, k.x + cx / sc + 2);
+        ctx.strokeStyle = P.mut; ctx.lineWidth = 2; ln(ctx, X(fa), gy, X(fb), gy); ctx.lineWidth = 1; ctx.strokeStyle = P.axis;
+        for (var x = Math.ceil(fa / 6) * 6; x <= fb; x += 6) ln(ctx, X(x), gy + 3, X(x), gy + (x % 12 === 0 ? 10 : 6));
+        [[0, 'start'], [S.L, (S.L / 12).toFixed(1) + ' ft']].forEach(function (m) {
+          if (m[0] < fa || m[0] > fb) return;
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = P.mut; ln(ctx, X(m[0]), gy, X(m[0]), 40); ctx.setLineDash([]);
+          ctx.fillStyle = P.mut; ctx.textAlign = 'center'; ctx.fillText(m[1], X(m[0]), gy + 20);
+        });
+        [-WB / 2, WB / 2].forEach(function (o) {
+          var wx = X(k.x + o), wy = Y(R), rp = R * sc, an = k.x / R;
+          ctx.beginPath(); ctx.arc(wx, wy, rp, 0, TAU); ctx.fillStyle = P.surf; ctx.fill();
+          ctx.strokeStyle = P.ink2; ctx.lineWidth = 1.5; ctx.stroke();
+          for (var j = 0; j < 3; j++) { var b = an + j * TAU / 3; ln(ctx, wx, wy, wx + Math.cos(b) * rp * 0.8, wy + Math.sin(b) * rp * 0.8); }
+          ctx.lineWidth = 1;
+        });
+        ctx.fillStyle = P.mut; ctx.fillRect(X(k.x - PL / 2), Y(top), PL * sc, 0.5 * sc);
+        var piv = th >= 0 ? -d : d, cq = Math.cos(th), sq = Math.sin(th), fallen = s.tf !== null && t >= s.tf, tip = th !== 0;
+        function T(lx, ly) { var rx = lx - piv; return [k.x + piv + rx * cq - ly * sq, top + rx * sq + ly * cq]; }
+        ctx.beginPath();
+        [[-d, 0], [d, 0], [d, hh], [-d, hh]].forEach(function (v, i) { var p = T(v[0], v[1]); if (i) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); });
+        ctx.closePath(); ctx.fillStyle = (fallen || tip) ? P.acc : P.blue; ctx.fill();
+        if (!fallen) {
+          var g = T(0, hh / 2), hx = g[0] - ae * (g[1] - top) / G, ok = !tip && Math.abs(hx - k.x) <= d + 1e-9;
+          ctx.setLineDash([3, 3]); ctx.strokeStyle = P.ink2; ln(ctx, X(g[0]), Y(g[1]), X(hx), Y(top)); ctx.setLineDash([]);
+          dot(ctx, X(hx), Y(top), 4, ok ? P.teal : P.acc); dot(ctx, X(g[0]), Y(g[1]), 3.5, P.ink);
+        }
+        ctx.textAlign = 'left'; ctx.fillStyle = P.ink2;
+        ctx.fillText('speed ' + Math.abs(k.v).toFixed(1) + ' in/s', 10, 18); ctx.fillText('accel ' + Math.abs(ae).toFixed(1) + ' in/s²', 10, 33);
+        ctx.textAlign = 'right';
+        if (slow) { ctx.fillStyle = P.ink2; ctx.fillText('slow motion', w - 10, 18); }
+        if (fallen || tip) { ctx.fillStyle = P.acc; ctx.fillText(fallen ? 'bar fell over' : (s.tdir > 0 ? 'front edge lifting' : 'back edge lifting'), w - 10, 33); }
+      }
+      function drawTop() {
+        var f = fit(q('top')), ctx = f.ctx, w = f.w, h = f.h, th = sim.c.rot * Math.PI / 180, d = sim.d;
+        var sc = Math.min(w * 0.3, h * 0.34), cx = w / 2, cy = h / 2 + 4;
+        ctx.textBaseline = 'middle'; ctx.fillStyle = P.mut; ctx.textAlign = 'left'; ctx.fillText('top view', 10, 14);
+        ctx.textAlign = 'right'; ctx.fillText('travel', w - 44, 14); ctx.strokeStyle = P.mut; ln(ctx, w - 38, 14, w - 16, 14);
+        ctx.beginPath(); ctx.moveTo(w - 10, 14); ctx.lineTo(w - 17, 10); ctx.lineTo(w - 17, 18); ctx.closePath(); ctx.fill();
+        var pts = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(function (v) { return [v[0] * Math.cos(th) - v[1] * Math.sin(th), v[0] * Math.sin(th) + v[1] * Math.cos(th)]; });
+        ctx.beginPath(); pts.forEach(function (p, i) { if (i) ctx.lineTo(cx + p[0] * sc, cy - p[1] * sc); else ctx.moveTo(cx + p[0] * sc, cy - p[1] * sc); });
+        ctx.closePath(); ctx.fillStyle = P.blueT; ctx.fill(); ctx.strokeStyle = P.blue; ctx.lineWidth = 1.5; ctx.stroke();
+        var mn = Math.min.apply(null, pts.map(function (p) { return p[0]; })), bk = pts.filter(function (p) { return Math.abs(p[0] - mn) < 1e-6; });
+        ctx.strokeStyle = P.acc; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        if (bk.length > 1) ln(ctx, cx + bk[0][0] * sc, cy - bk[0][1] * sc, cx + bk[1][0] * sc, cy - bk[1][1] * sc);
+        else dot(ctx, cx + bk[0][0] * sc, cy - bk[0][1] * sc, 4.5, P.acc);
+        ctx.lineCap = 'butt'; ctx.lineWidth = 1; dot(ctx, cx, cy, 3, P.ink);
+        ctx.fillStyle = P.acc; ctx.textAlign = 'right'; ctx.fillText('pivot', cx + mn * sc - 8, cy);
+        var yb = cy + 0.71 * sc + 12; ctx.strokeStyle = P.ink2;
+        ln(ctx, cx - d * sc, yb, cx, yb); ln(ctx, cx - d * sc, yb - 4, cx - d * sc, yb + 4); ln(ctx, cx, yb - 4, cx, yb + 4);
+        ctx.fillStyle = P.ink; ctx.textAlign = 'center'; ctx.fillText('lever ' + d.toFixed(2) + ' in', cx - d * sc / 2, yb + 13);
+      }
+      function drawPlot() {
+        var f = fit(q('plot')), ctx = f.ctx, w = f.w, h = f.h, s = sim, g = S.ghost ? gsim : null;
+        var tmax = Math.max(s.p.total, g ? g.p.total : 0) + 0.4, pl = 46, pr = 10, N = 400;
+        var t1 = 20, h1 = (h - 70) / 2, t2 = t1 + h1 + 30, h2 = h1, vm = Math.max(s.p.vp, g ? g.p.vp : 0) * 1.15, W = S.w;
+        function X(tt) { return pl + tt / tmax * (w - pl - pr); }
+        function Y1(v) { return t1 + h1 / 2 - v / vm * (h1 / 2); }
+        function path(fn, Y) { ctx.beginPath(); for (var i = 0; i <= N; i++) { var tt = i / N * tmax, y = Y(fn(tt)); if (i) ctx.lineTo(X(tt), y); else ctx.moveTo(X(tt), y); } ctx.stroke(); }
+        function Ff(tt) { return W / 2 * (1 - aeAt(s, tt) / s.lim); }
+        function Fb(tt) { return W / 2 * (1 + aeAt(s, tt) / s.lim); }
+        ctx.textBaseline = 'middle'; ctx.fillStyle = P.mut; ctx.textAlign = 'left';
+        ctx.fillText('speed, in/s', pl, 8); ctx.fillText('support force on the bar, lbf', pl, t2 - 12);
+        ctx.strokeStyle = P.axis; [-1, 0, 1].forEach(function (m) { ln(ctx, pl, Y1(m * s.p.vp), w - pr, Y1(m * s.p.vp)); });
+        ctx.textAlign = 'right'; [-1, 0, 1].forEach(function (m) { ctx.fillText((m * s.p.vp).toFixed(0), pl - 6, Y1(m * s.p.vp)); });
+        ctx.lineWidth = 2; ctx.lineJoin = 'round';
+        if (g) { ctx.setLineDash([6, 4]); ctx.strokeStyle = P.mut; path(function (tt) { return msKin(g.p, tt).v; }, Y1); ctx.setLineDash([]); }
+        ctx.strokeStyle = P.blue; path(function (tt) { return msKin(s.p, tt).v; }, Y1);
+        var lo = 0, hi = W;
+        for (var i = 0; i <= N; i++) { var tt = i / N * tmax, a1 = Ff(tt), a2 = Fb(tt); lo = Math.min(lo, a1, a2); hi = Math.max(hi, a1, a2); }
+        function Y2(v) { return t2 + h2 - (v - lo) / (hi - lo) * h2; }
+        if (lo < -1e-9) { ctx.fillStyle = P.accT; ctx.fillRect(pl, Y2(0), w - pl - pr, Y2(lo) - Y2(0)); }
+        ctx.lineWidth = 1; ctx.strokeStyle = P.axis; [W / 2, W].forEach(function (v) { ln(ctx, pl, Y2(v), w - pr, Y2(v)); });
+        ctx.strokeStyle = P.mut; ln(ctx, pl, Y2(0), w - pr, Y2(0));
+        ctx.fillStyle = P.mut; ctx.textAlign = 'right'; [0, W / 2, W].forEach(function (v) { ctx.fillText(v.toFixed(2), pl - 6, Y2(v)); });
+        if (lo < -0.02 * W) ctx.fillText(lo.toFixed(2), pl - 6, Y2(lo));
+        ctx.lineWidth = 2; ctx.strokeStyle = P.teal; path(Ff, Y2); ctx.setLineDash([6, 4]); ctx.strokeStyle = P.amber; path(Fb, Y2); ctx.setLineDash([]);
+        ctx.fillStyle = P.mut; ctx.textAlign = 'center';
+        for (var kk = 0, stp = tmax > 14 ? 2 : 1; kk <= tmax; kk += stp) ctx.fillText(kk + ' s', X(kk), h - 8);
+        ctx.strokeStyle = P.ink2; ctx.lineWidth = 1; var xc = X(Math.min(t, tmax)); ln(ctx, xc, t1 - 4, xc, t2 + h2 + 2);
+      }
+      function meter() {
+        var ae = aeAt(sim, t), pct = Math.abs(ae) / sim.lim * 100, fallen = sim.tf !== null && t >= sim.tf, b = q('tm-bar');
+        q('tm').textContent = fallen ? 'fell over' : pct.toFixed(0) + '%';
+        b.style.width = Math.min(100, pct / 1.5) + '%';
+        b.style.background = pct > 100.05 ? 'var(--accent)' : pct > 95 ? 'var(--c-echo)' : 'var(--c-ais)';
+      }
+      function phase(p, tt) {
+        var t2 = p.tr + p.tc;
+        if (tt < p.tr) return 'while speeding up';
+        if (tt < t2) return 'while cruising';
+        if (tt < t2 + p.tr) return 'while braking at the far end';
+        if (tt < t2 + 2 * p.tr) return 'while starting back';
+        if (tt < t2 + 2 * p.tr + p.tc) return 'while cruising back';
+        return 'while braking at the finish';
+      }
+      function readouts() {
+        var lim = msLim(S.rot, S.h);
+        q('o-D').textContent = S.D.toFixed(2) + ' in';
+        q('o-R').textContent = S.rpm.toFixed(0) + ' rpm';
+        q('o-A').textContent = S.a.toFixed(2) + ' in/s² (' + (S.a / lim * 100).toFixed(0) + '%)';
+        q('o-L').textContent = (S.L / 12).toFixed(1) + ' ft';
+        q('o-Rot').textContent = S.rot.toFixed(0) + '°' + (S.rot === 0 ? ', square' : S.rot === 45 ? ', diagonal' : '');
+        q('o-H').textContent = S.h.toFixed(1) + ' in';
+        q('o-W').textContent = S.w.toFixed(2) + ' lb';
+      }
+      function syncInputs() {
+        q('i-D').value = S.D; q('i-R').value = S.rpm; q('i-A').value = S.a; q('i-L').value = (S.L / 12).toFixed(1);
+        q('i-Rot').value = S.rot; q('i-H').value = S.h; q('i-W').value = S.w; q('ghost').checked = S.ghost; q('drag').checked = S.drag;
+      }
+      function summary() {
+        var s = sim, p = s.p, tipped = s.tf !== null, ds = msDstar(S.a, S.L, S.rpm);
+        function u(x) { return ' <small>' + x + '</small>'; }
+        q('m-t').innerHTML = tipped ? '<span class="ms-bad">tipped</span>' : p.total.toFixed(2) + u('s');
+        q('m-l').innerHTML = s.lim.toFixed(1) + u('in/s²');
+        q('m-v').innerHTML = s.vcap.toFixed(1) + u('in/s');
+        q('m-i').innerHTML = ds.toFixed(2) + u('in');
+        q('info').textContent = p.tri
+          ? 'Triangle profile: the cart peaks at ' + p.vp.toFixed(1) + ' in/s, within the motor’s ' + s.vcap.toFixed(1) + ' in/s top speed, so bigger wheels wouldn’t make it faster.'
+          : 'Trapezoid profile: the motor tops out at ' + s.vcap.toFixed(1) + ' in/s, short of the ' + p.vt.toFixed(1) + ' in/s a triangle needs, so the cart cruises ' + p.tc.toFixed(2) + ' s each way. Wheels of ' + ds.toFixed(2) + ' in would remove the cruise.';
+        var v = q('verdict'), pct = s.peak / s.lim * 100, nd = 1, cls, txt;
+        while (nd < 3 && s.peak.toFixed(nd) === s.lim.toFixed(nd)) nd++;
+        if (tipped) {
+          txt = 'Tipped. The ' + (s.tdir > 0 ? 'front' : 'back') + ' edge lifted at ' + s.ts.toFixed(2) + ' s ' + phase(p, s.ts) + ', and the bar was down by ' + s.tf.toFixed(2) +
+            ' s. This run pushes up to ' + s.peak.toFixed(nd) + ' in/s²' + (S.drag ? ' counting air drag' : '') + ', but this bar only takes ' + s.lim.toFixed(nd) + ' before it pivots.';
+          cls = 'bad';
+        } else if (s.ts !== null) {
+          txt = 'Wobbled at ' + s.ts.toFixed(2) + ' s ' + phase(p, s.ts) + ' and settled back. The run went over the limit, but not for long enough to tip it. Round trip ' + p.total.toFixed(2) + ' s.';
+          cls = 'warn';
+        } else {
+          txt = 'Stays upright the whole way. Round trip ' + p.total.toFixed(2) + ' s' + (pct > 99.5 ? ', right at the tipping limit.' : ', peaking at ' + pct.toFixed(0) + '% of the tipping limit.');
+          cls = 'ok';
+        }
+        v.textContent = txt; v.className = 'ms-verdict ' + cls;
+        ['mine', 'ideal', 'max'].forEach(function (k) { q('p-' + k).classList.toggle('on', preset === k); });
+        q('lg-ghost').style.display = S.ghost ? '' : 'none';
+        q('lg-ghost-t').textContent = 'Ghost: my build, ' + (gsim.tf !== null ? 'tipped' : gsim.p.total.toFixed(2) + ' s');
+      }
+      function setPlaying(on) {
+        playing = on;
+        var b = q('play'); b.textContent = on ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) start();
+      }
+      function rebuild(reset) {
+        sim = msRun({ D: S.D, rpm: S.rpm, a: S.a, L: S.L, rot: S.rot, h: S.h, w: S.w, drag: S.drag });
+        gsim = msRun({ D: 4, rpm: 240, a: msFl2(msLim(0, 12)), L: S.L, rot: 0, h: 12, w: 0.51, drag: S.drag });
+        readouts(); summary(); dirty = true;
+        if (reset) { t = 0; if (!reduce) setPlaying(true); }
+      }
+      function applyPreset(k) {
+        S.rpm = 240; S.L = 120; S.h = 12; S.w = 0.51; S.rot = k === 'max' ? 45 : 0;
+        S.a = msFl2(msLim(S.rot, S.h)); S.D = k === 'mine' ? 4 : msDstar(S.a, S.L, S.rpm) + 1e-6;
+        preset = k; syncInputs(); rebuild(true);
+      }
+      function endT() { return Math.max(sim.p.total, S.ghost ? gsim.p.total : 0) + 0.6; }
+      function frame(now) {
+        raf = 0;
+        if (gone || !visible) return;
+        var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+        if (now - palAt > 500) { P = pal(); palAt = now; dirty = true; }
+        slow = sim.ts !== null && t >= sim.ts - 0.05 && t <= (sim.tf !== null ? sim.tf + 0.3 : sim.ts + 1);
+        if (playing) { t += dt * spd * (slow ? 0.35 : 1); var e = endT(); if (t >= e) { t = e; setPlaying(false); } dirty = true; }
+        if (dirty) { drawTrack(); drawCam(); drawTop(); drawPlot(); meter(); dirty = false; }
+        raf = requestAnimationFrame(frame);
+      }
+      function start() { if (!raf && !gone && visible) { last = 0; raf = requestAnimationFrame(frame); } }
+
+      [['i-D', 'D', 1], ['i-R', 'rpm', 1], ['i-A', 'a', 1], ['i-L', 'L', 12], ['i-Rot', 'rot', 1], ['i-H', 'h', 1], ['i-W', 'w', 1]].forEach(function (m) {
+        q(m[0]).addEventListener('input', function (e) { S[m[1]] = parseFloat(e.target.value) * m[2]; preset = null; rebuild(!(m[1] === 'w' && !S.drag)); });
+      });
+      q('ghost').addEventListener('change', function (e) { S.ghost = e.target.checked; rebuild(false); });
+      q('drag').addEventListener('change', function (e) { S.drag = e.target.checked; rebuild(true); });
+      q('lim').addEventListener('click', function () { S.a = msFl2(msLim(S.rot, S.h)); preset = null; syncInputs(); rebuild(true); });
+      q('rand').addEventListener('click', function () { S.L = (5 + Math.round(Math.random() * 50) / 10) * 12; preset = null; syncInputs(); rebuild(true); });
+      q('play').addEventListener('click', function () { if (!playing && t >= endT()) t = 0; setPlaying(!playing); dirty = true; });
+      q('replay').addEventListener('click', function () { t = 0; setPlaying(true); dirty = true; });
+      q('speed').addEventListener('change', function (e) { spd = parseFloat(e.target.value); });
+      ['mine', 'ideal', 'max'].forEach(function (k) { q('p-' + k).addEventListener('click', function () { applyPreset(k); }); });
+
+      P = pal(); palAt = performance.now();
+      applyPreset('max');
+      if (!playing) setPlaying(false);
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { dirty = true; start(); } });
+        io.observe(root);
+      } else { visible = true; start(); }
+      return { destroy: function () { gone = true; if (raf) cancelAnimationFrame(raf); raf = 0; if (io) io.disconnect(); } };
+    }
+
+    function Fbd(root) {
+      var G = MS.G, H = 12, diag = false;
+      var CW = 'var(--link-a)', CN = 'var(--c-ais)', CF = 'var(--c-echo)', CM = 'var(--accent)';
+      function q(k) { return root.querySelector('[data-fbd="' + k + '"]'); }
+      function ar(x1, y1, x2, y2, c, dash, sw) {
+        var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
+        if (L < 3) return '';
+        var ux = dx / L, uy = dy / L, hs = Math.min(10, L * 0.6), bx = x2 - ux * hs, by = y2 - uy * hs, px = -uy * hs * 0.45, py = ux * hs * 0.45;
+        return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" style="stroke:' + c + ';stroke-width:' + (sw || 2.5) + (dash ? ';stroke-dasharray:5 4' : '') + '"/>' +
+          '<polygon points="' + x2 + ',' + y2 + ' ' + (bx + px) + ',' + (by + py) + ' ' + (bx - px) + ',' + (by - py) + '" style="fill:' + c + '"/>';
+      }
+      function tx(x, y, s, cls, anc, st) {
+        return '<text x="' + x + '" y="' + y + '"' + (cls ? ' class="' + cls + '"' : '') + (anc ? ' text-anchor="' + anc + '"' : '') + (st ? ' style="' + st + '"' : '') + '>' + s + '</text>';
+      }
+      function lnS(x1, y1, x2, y2, st) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" style="' + st + '"/>'; }
+      function f2(x) { return (Math.abs(x) < 0.005 ? 0 : x).toFixed(2); }
+      function draw() {
+        var a = +q('a').value, W = +q('w').value, d = diag ? Math.SQRT1_2 : 0.5, hc = H / 2, amax = G * d / hc, r = a / amax, over = r > 1 + 1e-9;
+        var Nf = W / 2 * (1 - r), Nb = W / 2 * (1 + r), fr = W * a / G, Mh = W * d, Mt = fr * hc;
+        q('ao').textContent = a.toFixed(1) + ' in/s² (' + (r * 100).toFixed(0) + '% of limit)';
+        q('wo').textContent = W.toFixed(2) + ' lb';
+        var cx = 165, base = 280, top = 60, dp = d * 90, xb = cx - dp, xf = cx + dp, cgY = 170, k = 70 / W, kh = 8;
+        var tilt = over ? Math.min(12, (r - 1) * 40) : 0, ph = tilt * Math.PI / 180;
+        function rot(x, y) { var rx = x - xb, ry = y - base; return [xb + rx * Math.cos(ph) + ry * Math.sin(ph), base - rx * Math.sin(ph) + ry * Math.cos(ph)]; }
+        var cg = rot(cx, cgY), fc = rot(xf, base), sk = 'stroke:var(--ink-2);stroke-width:1';
+        var s = tx(12, 20, 'side view, bar only', 'tm') + tx(318, 20, 'travel', 'tm', 'end') + ar(262, 32, 318, 32, 'var(--ink-3)', false, 1.5);
+        s += lnS(24, base, 306, base, 'stroke:var(--hair);stroke-dasharray:3 4');
+        s += '<g transform="rotate(' + (-tilt) + ' ' + xb + ' ' + base + ')"><rect x="' + xb + '" y="' + top + '" width="' + (2 * dp) + '" height="' + (base - top) + '" rx="2" style="fill:var(--water);stroke:' + (over ? CM : 'var(--ink-2)') + ';stroke-width:1.5"/>';
+        s += lnS(xb, base - 12, cx, base - 12, sk) + lnS(xb, base - 17, xb, base - 7, sk) + lnS(cx, base - 17, cx, base - 7, sk) + tx((xb + cx) / 2, base - 22, d.toFixed(2) + ' in', 'tp', 'middle');
+        s += lnS(xf + 16, cgY, xf + 16, base, sk) + lnS(xf + 11, cgY, xf + 21, cgY, sk) + lnS(xf + 11, base, xf + 21, base, sk) + tx(xf + 26, (cgY + base) / 2 + 4, '6 in', 'tp');
+        s += '<circle cx="' + cx + '" cy="' + cgY + '" r="5" style="fill:var(--ink)"/></g>';
+        s += ar(cg[0], cg[1], cg[0], cg[1] + 70, CW) + tx(cg[0] + 8, cg[1] + 46, 'W', 'tp');
+        var ml = kh * k * fr;
+        if (ml > 3) s += ar(cg[0], cg[1], cg[0] - ml, cg[1], CM, true) + tx(cg[0] - ml / 2, cg[1] - 9, 'm·a', 'tp', 'middle');
+        s += ar(xb, base + 12 + Math.min(90, k * (over ? W : Nb)), xb, base + 3, CN) + tx(xb - 7, base + 34, 'N back', 'tp', 'end');
+        if (!over) { var nfl = Math.min(90, k * Nf); if (nfl > 3) s += ar(xf, base + 12 + nfl, xf, base + 3, CN); s += tx(xf + 7, base + 34, 'N front', 'tp'); }
+        else s += tx(fc[0] + 6, fc[1] - 8, 'front lifts', null, 'start', 'fill:' + CM);
+        var fl = kh * k * fr;
+        if (fl > 3) s += ar(cx - fl / 2, base + 7, cx + fl / 2, base + 7, CF) + tx(cx + fl / 2 + 4, base + 19, 'f', 'tp');
+        s += '<circle cx="' + xb + '" cy="' + base + '" r="5" style="fill:none;stroke:' + CM + ';stroke-width:2"/>' + tx(xb - 8, base - 4, 'pivot', null, 'end', 'fill:' + CM);
+        s += tx(12, 404, 'W ' + f2(W) + ' · N front ' + (over ? '0, lifted' : f2(Nf)) + ' · N back ' + (over ? '≈ ' + f2(W) : f2(Nb)) + ' · f ' + f2(fr) + ' lbf', 'tm');
+        s += tx(318, 388, 'sideways arrows ×8', 'tm', 'end');
+        q('L').innerHTML = s;
+
+        var S2 = 287, hb = Mh / W * S2, tb = Mt / W * S2;
+        var t = tx(12, 18, 'moments about the back edge, lbf·in', 'tm');
+        t += tx(12, 40, 'holding: W × ' + d.toFixed(2) + ' in', 'tp') + '<rect x="12" y="47" width="' + Math.max(1, hb) + '" height="14" rx="2" style="fill:' + CN + '"/>' + tx(18 + hb, 58, f2(Mh));
+        t += tx(12, 84, 'tipping: m·a × 6 in', 'tp') + '<rect x="12" y="91" width="' + Math.max(1, tb) + '" height="14" rx="2" style="fill:' + (over ? CM : CF) + '"/>' + tx(18 + tb, 102, f2(Mt));
+        var x0 = 48, x1 = 316, y0 = 156, y1 = 270;
+        function X(v) { return x0 + v / 60 * (x1 - x0); }
+        function Y(u) { return y1 - (u + 0.5) / 2 * (y1 - y0); }
+        t += tx(12, 132, 'support forces vs acceleration, lbf', 'tm');
+        t += '<rect x="' + x0 + '" y="' + Y(0) + '" width="' + (x1 - x0) + '" height="' + (Y(-0.5) - Y(0)) + '" style="fill:' + CM + ';opacity:0.12"/>';
+        [0, 0.5, 1].forEach(function (u) { t += lnS(x0, Y(u), x1, Y(u), 'stroke:var(--hair);stroke-width:' + (u === 0 ? 1.5 : 0.8)) + tx(x0 - 6, Y(u) + 4, f2(u * W), 'tm', 'end'); });
+        [0, 20, 40, 60].forEach(function (v) { t += tx(X(v), y1 + 15, String(v), 'tm', 'middle'); });
+        var ue = 60 / amax;
+        t += lnS(X(0), Y(0.5), X(60), Y(0.5 * (1 - ue)), 'stroke:' + CN + ';stroke-width:2.5') + lnS(X(0), Y(0.5), X(60), Y(0.5 * (1 + ue)), 'stroke:' + CN + ';stroke-width:2.5;stroke-dasharray:6 4');
+        t += lnS(X(amax), y0, X(amax), y1, 'stroke:var(--ink-2);stroke-dasharray:3 3') + tx(X(amax), y0 - 6, 'a max ' + amax.toFixed(1), 'tp', 'middle');
+        t += lnS(X(a), y0, X(a), y1, 'stroke:var(--ink);stroke-width:1') +
+          '<circle cx="' + X(a) + '" cy="' + Y(Math.max(-0.5, Nf / W)) + '" r="4.5" style="fill:' + (over ? CM : CN) + '"/><circle cx="' + X(a) + '" cy="' + Y(Math.min(1.5, Nb / W)) + '" r="4.5" style="fill:' + CN + '"/>';
+        t += tx(x0, y1 + 32, 'solid N front, dashed N back', 'tm') + tx(x1, y1 + 32, 'accel, in/s²', 'tm', 'end');
+        var z0 = 48, z1 = 316, w0 = 334, w1 = 386;
+        function Xz(th) { return z0 + th / 90 * (z1 - z0); }
+        function Yz(v) { return w1 - (v - 0.45) / 0.3 * (w1 - w0); }
+        t += tx(12, 326, 'lever vs bar rotation, in', 'tm');
+        var pth = '';
+        for (var i = 0; i <= 45; i++) { var th = i * 2, lv = 0.5 * (Math.cos(th * Math.PI / 180) + Math.sin(th * Math.PI / 180)); pth += (i ? 'L' : 'M') + Xz(th).toFixed(1) + ' ' + Yz(lv).toFixed(1); }
+        t += '<path d="' + pth + '" style="fill:none;stroke:var(--ink-2);stroke-width:2"/>';
+        [[0.5, '0.50'], [Math.SQRT1_2, '0.71']].forEach(function (p) { t += tx(z0 - 6, Yz(p[0]) + 4, p[1], 'tm', 'end'); });
+        [0, 45, 90].forEach(function (th) { t += tx(Xz(th), w1 + 16, th + '°', 'tm', 'middle'); });
+        t += tx(Xz(45) + 10, Yz(Math.SQRT1_2) + 4, 'best at 45°', 'tp');
+        t += '<circle cx="' + Xz(diag ? 45 : 0) + '" cy="' + Yz(d) + '" r="5" style="fill:' + CM + '"/>';
+        q('R').innerHTML = t;
+
+        var el = q('st'), cls, msg;
+        if (over) { msg = 'Tipping wins. To keep the bar flat, the front edge would have to pull down with ' + f2(-Nf) + ' lbf, and a platform can only push. So the front lifts and the bar pivots on its back edge. Limit: ' + amax.toFixed(2) + ' in/s².'; cls = 'bad'; }
+        else if (r > 0.995) { msg = 'Right at the limit. The front edge carries almost nothing and the back edge holds the whole ' + f2(W) + ' lbf. Any more and it tips. Limit: ' + amax.toFixed(2) + ' in/s² (' + (amax / G).toFixed(3) + ' g), at any weight.'; cls = 'warn'; }
+        else { msg = 'Holding wins. The front edge still carries ' + f2(Nf) + ' lbf and the back edge ' + f2(Nb) + ' lbf. Grip needed: μ ≥ ' + (a / G).toFixed(3) + '. This bar tips at ' + amax.toFixed(2) + ' in/s² (' + (amax / G).toFixed(3) + ' g), whatever it weighs.'; cls = 'ok'; }
+        el.textContent = msg; el.className = 'ms-verdict ' + cls;
+      }
+      q('sq').addEventListener('click', function () { diag = false; q('sq').classList.add('on'); q('di').classList.remove('on'); draw(); });
+      q('di').addEventListener('click', function () { diag = true; q('di').classList.add('on'); q('sq').classList.remove('on'); draw(); });
+      q('lim').addEventListener('click', function () { q('a').value = Math.floor(G * (diag ? Math.SQRT1_2 : 0.5) / 6 * 100) / 100; draw(); });
+      q('a').addEventListener('input', draw);
+      q('w').addEventListener('input', draw);
+      draw();
+      return { destroy: function () {} };
+    }
+
     /* ---------- radar scope ---------- */
     var scope = doc.getElementById('scope');
     if (!scope) return;
@@ -1323,6 +1930,8 @@
       dBody.textContent = '';
       dBody.appendChild(content(id));
       each(dBody.querySelectorAll('[data-linkage]'), function (f) { live.push(Linkage(f)); });
+      each(dBody.querySelectorAll('[data-motorsim]'), function (f) { live.push(MotorSim(f)); });
+      each(dBody.querySelectorAll('[data-fbd-root]'), function (f) { live.push(Fbd(f)); });
       var c = byId[id];
       dId.textContent = c ? attr(c, 'id') : '';
       dMeta.textContent = c ? attr(c, 'name') + ' · ' + attr(c, 'meta') : '';
