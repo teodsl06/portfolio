@@ -240,13 +240,14 @@
           </svg>
           <figcaption>Speed up too hard and the bar pivots on its back edge.</figcaption>
         </figure>
-        <p class="when">Dec 2026 &middot; ENG ME 360 &middot; individual</p>
+        <p class="when">Dec 2026 &middot; ENG ME 360 &middot; individual model, team cart</p>
         <h3>Motor speed control</h3>
-        <p>A cart has to carry a free-standing 12&nbsp;in aluminum bar 10&nbsp;ft and back as fast as possible, and nothing holds the bar down but its own weight. I worked out where it tips, modeled the cart in SolidWorks Motion, and turned the result into a speed profile for the motor.</p>
+        <p>A cart has to carry a free-standing 12&nbsp;in aluminum bar 10&nbsp;ft and back as fast as possible, and nothing holds the bar down but its own weight. I worked out where it tips, modeled the cart in SolidWorks Motion, and turned the result into a speed profile for the motor. Then our team built the cart and ran it.</p>
         <ul>
           <li>Derived the tipping limit from a free-body diagram: past <b>g&middot;w/h = 32.2&nbsp;in/s&sup2;</b> (0.08&nbsp;g) the front edge lifts, whatever the bar weighs.</li>
           <li>Modeled the cart in <b>Onshape</b> and ran it in <b>SolidWorks Motion</b>, with the bar held by a set of mates that has no redundant constraints, so the force under each edge of the bar reads directly.</li>
           <li>My 4&nbsp;in wheels cap the cart at 50.3&nbsp;in/s, so my run is a trapezoid profile: <b>7.90&nbsp;s</b> round trip. Turning the bar 45&deg; and matching the wheels gets it to 6.50&nbsp;s.</li>
+          <li>Our team built the diagonal version and ran it <b>10&nbsp;ft and 7&nbsp;ft</b> out and back, with an Arduino holding the plan through a proportional controller on the wheel encoder.</li>
         </ul>
         <div class="more" hidden>
           <h4>Try it</h4>
@@ -307,6 +308,51 @@
           <h4>Maxed out</h4>
           <p>The biggest free gain is turning the bar 45&deg; so a corner faces forward. It then tips over a corner instead of an edge, and that corner sits 0.71&nbsp;in from the center instead of 0.5&nbsp;in. Gravity gets a 41% longer lever, so the limit climbs to 45.5&nbsp;in/s&sup2;. Turning the bar alone takes my cart from 7.90&nbsp;s to 6.98&nbsp;s. With 5.88&nbsp;in wheels to match, the round trip drops to 6.50&nbsp;s.</p>
 
+          <h4>The team cart</h4>
+          <p>Our team built the maxed-out version: the bar turned 45&deg; with a corner forward, on 5.9&nbsp;in wheels. An Arduino Uno and the motor driver ride on the deck, and the gear motor and axles sit underneath. Here it is running 10&nbsp;ft and 7&nbsp;ft out and back.</p>
+          <div class="gallery">
+            <figure>
+              <video controls muted playsinline preload="none" poster="__ASSET:me360-cart-run-10ft.jpg__" width="540" height="960"><source src="__ASSET:me360-cart-run-10ft.mp4__" type="video/mp4"></video>
+              <figcaption>10&nbsp;ft out and back.</figcaption>
+            </figure>
+            <figure>
+              <video controls muted playsinline preload="none" poster="__ASSET:me360-cart-run-7ft.jpg__" width="540" height="960"><source src="__ASSET:me360-cart-run-7ft.mp4__" type="video/mp4"></video>
+              <figcaption>7&nbsp;ft out and back.</figcaption>
+            </figure>
+            <figure><img src="__ASSET:me360-cart-bar.jpg__" alt="The team cart with the 12-inch aluminum bar standing on its deck, red spoked wheels, and the Arduino and motor driver beside the bar." loading="lazy" width="800" height="1200"><figcaption>The bar on the deck, ready to run.</figcaption></figure>
+            <figure><img src="__ASSET:me360-cart-diagonal.jpg__" alt="View from above showing the bar's square end turned 45 degrees, with a corner pointing forward." loading="lazy" width="800" height="1200"><figcaption>Turned 45&deg;, so a corner faces forward.</figcaption></figure>
+            <figure><img src="__ASSET:me360-cart-electronics.jpg__" alt="The deck from the front: an Arduino Uno and the red motor-driver board wired on top." loading="lazy" width="800" height="1200"><figcaption>Arduino Uno and motor driver.</figcaption></figure>
+            <figure><img src="__ASSET:me360-cart-underside.jpg__" alt="The underside of the cart: the gear motor in the middle and the two axles in red mounts." loading="lazy" width="800" height="1200"><figcaption>Underneath: the gear motor and axles.</figcaption></figure>
+          </div>
+
+          <h4>The control code</h4>
+          <p>The Arduino runs the same kind of profile as the simulator: speed up at a set share of the tipping limit, cruise if the motor tops out, brake, pause, and come back. Every 10&nbsp;ms it reads the wheel encoder, works out where the cart is and how fast it&rsquo;s going, and compares that with where the plan says it should be. The motor command is the planned speed, plus a push to speed up or brake on time, plus proportional corrections for position and speed:</p>
+<pre class="eq">u = vT + TAU·aT        // plan + push to speed up or brake
+  + KP_POS·(xT − pos)  // P on position
+  + KP·(vT − speed)    // P on speed
+pwm = 255·u / vFull    // share of full power</pre>
+          <p>Trial day only needs one number changed: type the distance into the Serial Monitor and the plan rebuilds. Three test modes calibrate the cart first (encoder counts per wheel turn, motor direction and friction, and the motor&rsquo;s real top speed and lag), and the cart stops itself if it runs the wrong way or drifts more than 12&nbsp;in off the plan. Our final settings run at 38% of the bar&rsquo;s tipping limit and 90% of the motor&rsquo;s measured 202&nbsp;rpm. <a class="dl" href="__ASSET:me360-cart-speed-control.ino__" download="Cart_Speed_Control.ino">Download the full sketch (.ino)</a></p>
+
+          <h4>Why the real cart ran slower than the math</h4>
+          <p>On paper, the diagonal bar can take 45.5&nbsp;in/s&sup2;. The real cart couldn&rsquo;t get close to that without the bar wobbling, so we ran it at well under half. What got in the way:</p>
+          <ul>
+            <li><b>The bar isn&rsquo;t a perfect block.</b> The math assumes exactly 1.00 by 12&nbsp;in. On the diagonal, the whole margin rides on a 0.71&nbsp;in lever, so small differences in the real bar&rsquo;s size eat into it.</li>
+            <li><b>Its base isn&rsquo;t flat.</b> The cut end doesn&rsquo;t sit evenly on the deck, so small bumps in the floor rock the bar more than they should.</li>
+            <li><b>It moved sideways.</b> The cart only drives forward and back, so in theory the bar never feels a sideways push. On the real floor, bumps rocked it left and right too.</li>
+            <li><b>The floor.</b> We ran on tile, and every gap between tiles is a small bump. The code measures the floor&rsquo;s friction, but each run takes a slightly different path and hits the bumps differently, so no single setting covers them.</li>
+            <li><b>Placing the bar by hand.</b> It was never exactly at 45&deg;, or in exactly the same spot on the deck. In theory its position shouldn&rsquo;t matter, but it did, probably because the deck flexes and pitches over bumps differently depending on where the weight sits.</li>
+          </ul>
+
+          <h4>What I&rsquo;d change</h4>
+          <ul>
+            <li><b>Take the human out of placing the bar.</b> Mark the deck, or better, add a printed corner jig that holds the bar at exactly 45&deg; and in the same spot every run.</li>
+            <li><b>Face the bar&rsquo;s base flat</b>, so it sits on its whole footprint instead of rocking.</li>
+            <li><b>Smooth the ride.</b> Run on a sheet of hardboard laid over the tiles, or give the wheels softer tires to soak up the gaps.</li>
+            <li><b>Find the real limit on the real cart.</b> Raise the acceleration a step at a time with the bar on the deck and log each run (the code already writes a CSV), instead of trusting the 45.5&nbsp;in/s&sup2; from paper.</li>
+            <li><b>Round off the speed profile</b> into an S-curve, so the bar isn&rsquo;t jolted each time the acceleration switches on or off.</li>
+            <li><b>Calibrate with the cart loaded and on the floor:</b> the wheel size, and the motor&rsquo;s top speed in both directions.</li>
+          </ul>
+
           <h4>Free-body diagram</h4>
           <div class="ms" data-fbd-root>
             <div class="ms-row">
@@ -354,7 +400,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
           <h4>How the simulator works</h4>
           <p>The cart follows the same speed profile I gave the motor in SolidWorks. At every instant, it compares the push on the bar with gravity&rsquo;s hold. Once the push wins, it lets the bar pivot on its edge and steps the motion forward in time, so you can see whether it tips over or rocks back down.</p>
         </div>
-        <button type="button" class="btn open-file" data-open="motor-speed">Simulator &amp; free-body diagram &rarr;</button>
+        <button type="button" class="btn open-file" data-open="motor-speed">Videos, simulator &amp; code &rarr;</button>
       </article>
 
       <article class="card" id="sticker-cutter">
