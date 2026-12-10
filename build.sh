@@ -39,7 +39,7 @@ page_head () { # $1 = title, $2 = description
 TOP
 }
 
-HOME_DESC="Teodoro Leite - mechanical and aerospace engineering student at Boston University. Perception, navigation and charting for autonomous vessels."
+HOME_DESC="Teodoro Leite - mechanical engineering student at Boston University, concentrating in aerospace and robotics. Perception, navigation and charting for autonomous vessels."
 KENYA_DESC="Hydraulics, pump sizing, filter media and solar for a borehole water system serving 1,100 people at Ogiek Secondary School, Keringet, Kenya."
 
 { page_head "Teodoro Leite" "$HOME_DESC"; cat _head.html; echo '</head><body>'; cat _body.html; echo '</body></html>'; } > index.html.tmp
