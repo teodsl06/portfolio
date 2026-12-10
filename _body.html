@@ -9,6 +9,7 @@
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" title="Light or dark"><span class="tt-sun"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tt-moon"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span></button>
   </div>
 </header>
 
@@ -609,7 +610,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
     <div class="edu">
       <div>
         <h3 style="font-family:var(--f-display);font-weight:600;font-size:1.2rem;margin:0;">B.S. Mechanical Engineering</h3>
-        <p class="org">College of Engineering &mdash; concentration in Aerospace</p>
+        <p class="org">College of Engineering &mdash; concentrations in Aerospace and Robotics</p>
         <p class="stat">EXPECTED MAY 2028</p>
         <p style="color:var(--ink-2);margin:.75rem 0 0;">Junior. Looking for a Summer 2027 internship in aerospace, defense or robotics &mdash; ideally somewhere the perception work and the wrench work are the same job.</p>
       </div>
@@ -659,6 +660,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
     <span class="tag">Target acquired</span>
     <span class="tid" id="dossier-id"></span>
     <span class="meta" id="dossier-meta"></span>
+    <button type="button" class="dossier-x" id="dossier-expand" aria-pressed="false" aria-label="Expand to the full page">Expand</button>
     <button type="button" class="dossier-x" id="dossier-close" aria-label="Close and return to the scope">Esc &times;</button>
   </div>
   <div class="dossier-scroll" id="dossier-scroll">
@@ -1444,6 +1446,14 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
       if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); lastEl.focus(); }
       else if (!e.shiftKey && doc.activeElement === lastEl) { e.preventDefault(); first.focus(); }
     }
+    var dExpand = doc.getElementById('dossier-expand');
+    function setFull(on) {
+      dossier.classList.toggle('full', on);
+      dExpand.textContent = on ? 'Collapse' : 'Expand';
+      dExpand.setAttribute('aria-pressed', on ? 'true' : 'false');
+      dExpand.setAttribute('aria-label', on ? 'Shrink back to the side panel' : 'Expand to the full page');
+    }
+    dExpand.addEventListener('click', function () { setFull(!dossier.classList.contains('full')); });
     dClose.addEventListener('click', function () { closeDossier(false); });
     backdrop.addEventListener('click', function () { closeDossier(false); });
     dPrev.addEventListener('click', function () { hop(attr(dPrev, 'go')); });

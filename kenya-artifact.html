@@ -1,4 +1,35 @@
 <title>Ogiek Borehole System</title>
+<script>
+  // Theme: follow the visitor's OS until they pick one with the toggle, then remember it.
+  (function () {
+    var r = document.documentElement, t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function eff() { return r.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light'); }
+    function sync() {
+      var e = eff();
+      r.setAttribute('data-eff', e);
+      Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle'), function (b) {
+        b.setAttribute('aria-label', e === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      });
+    }
+    sync();
+    document.addEventListener('DOMContentLoaded', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle'), function (b) {
+        b.addEventListener('click', function () {
+          var next = eff() === 'dark' ? 'light' : 'dark';
+          r.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          sync();
+        });
+      });
+      if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+      else if (mq && mq.addListener) mq.addListener(sync);
+      sync();
+    });
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Spectral:ital,wght@1,400&display=swap">
@@ -101,6 +132,16 @@
   .topnav a:hover{color:var(--accent);border-bottom-color:var(--accent);}
   @media (max-width:900px){ .mark span{display:none;} }
   @media (max-width:620px){ .topnav a:nth-child(n+4){display:none;} }
+  .topbar .wrap > .topnav{margin-left:auto;}
+  .theme-toggle{
+    display:inline-flex;align-items:center;gap:2px;flex:none;padding:3px;
+    border:1px solid var(--hair);border-radius:999px;background:var(--surface);color:var(--ink-3);cursor:pointer;
+  }
+  .theme-toggle:hover{border-color:var(--accent);}
+  .theme-toggle span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;transition:background .2s,color .2s;}
+  .theme-toggle svg{display:block;}
+  :root[data-eff="light"] .theme-toggle .tt-sun,
+  :root[data-eff="dark"] .theme-toggle .tt-moon{background:var(--accent);color:#fff;}
 
   /* ---- layout rhythm ---- */
   main{display:grid;gap:clamp(3.5rem,7vw,5.75rem);padding-block:clamp(2.5rem,6vw,4.5rem) 0;}
@@ -442,6 +483,11 @@
     padding:.35rem .65rem;border-radius:2px;cursor:pointer;white-space:nowrap;
   }
   .dossier-x:hover{border-color:#FF62A8;color:#FF62A8;}
+  .dossier{transition:transform .42s cubic-bezier(.2,.8,.2,1),width .35s ease,height .35s ease;}
+  .dossier.full{width:100vw;}
+  .dossier.full #dossier-body{max-width:64rem;margin-inline:auto;}
+  .dossier.full .gallery{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));}
+  @media (max-width:820px){ .dossier.full{width:auto;height:100dvh;border-radius:0;} }
   .dossier-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.5rem 1.6rem 2.4rem;}
   .dossier-nav{display:flex;justify-content:space-between;gap:.75rem;padding:.6rem .8rem;border-top:1px solid var(--hair);background:var(--surface-2);}
   .dossier-nav button{
@@ -596,6 +642,7 @@
       <a href="#power">Power</a>
       <a href="#storage">Storage</a>
     </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" title="Light or dark"><span class="tt-sun"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tt-moon"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span></button>
   </div>
 </header>
 
