@@ -1062,10 +1062,23 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         <ul>
           <li><b>My part:</b> designed the <b>base plate</b> the sticker sheet rides on, and the <b>belt holders</b> that tie the belts to what they move &mdash; one under the base plate, one on the Y axis &mdash; so the machine&rsquo;s X and Y motion runs through them.</li>
           <li>Worked out how the frame goes together: how each 2020 aluminum beam mounts to the rest.</li>
-          <li><b>2.5 degrees of freedom</b>: belt-driven X and Y axes with NEMA&nbsp;17 steppers, plus a double rack-and-pinion lift that raises and lowers the tool. One end effector holds a pen or a <b>360&deg; swivel knife</b>, so the same machine draws the design and then cuts around it.</li>
+          <li><b>2.5 degrees of freedom</b>: belt-driven X and Y axes with NEMA&nbsp;17 steppers, plus a double rack-and-pinion lift that raises and lowers the tool. The lift only switches between up and down instead of following a path, which is the half in 2.5. One end effector holds a pen or a <b>360&deg; swivel knife</b>, so the same machine draws the design and then cuts around it.</li>
           <li>Six working sticker designs, from a machine small enough to carry in a large bag &mdash; one of the brief&rsquo;s constraints.</li>
+          <li><b>It started as a foam-board plotter.</b> Our group built one linear axis, then joined another group&rsquo;s axis to make a two-axis plotter that drew any picture we turned into G-code.</li>
         </ul>
         <div class="more" hidden>
+          <h4>Part one: the foam-board plotter</h4>
+          <p>The sticker cutter started as a warm-up exercise: a two-axis plotter that redraws any picture. Our group designed and built one axis, a stepper turning an 8&nbsp;mm lead screw that drives a carriage along a foam-board base, and drove it by hand from the Arduino IDE. Then we joined our stage to another group&rsquo;s to get two-axis motion, with the paper riding on the bottom stage and the pen on the top one. A picture goes through F-Engrave to become G-code, and the plotter draws it.</p>
+          <p>The brief allowed only foam board, a pen mount sized by the course, and two class periods from parts to drawing. The foam flexed, and the motors had enough torque to knock the stages out of line, so we slowed them down until the drawings held. That&rsquo;s why the sticker cutter moved to aluminum extrusion.</p>
+          <div class="gallery">
+            <figure class="wide"><img src="assets/me360-plotter-sketch.jpg" alt="Hand sketch of the linear stage: stepper motor, 8 mm lead screw, 2.5-inch carriage and an end bearing." loading="lazy" width="1400" height="471"><figcaption>First sketch: stepper, 8&nbsp;mm lead screw, carriage, bearing.</figcaption></figure>
+            <figure class="tall"><img src="assets/me360-plotter-stage.jpg" alt="The one-axis foam-board linear stage with its stepper motor." loading="lazy" width="900" height="1200"><figcaption>One-axis stage.</figcaption></figure>
+            <figure class="tall">
+              <video controls muted playsinline loop preload="none" poster="assets/me360-plotter-1axis.jpg" width="540" height="960"><source src="assets/me360-plotter-1axis.mp4" type="video/mp4"></video>
+              <figcaption>Our axis, driven by hand from the Arduino IDE.</figcaption>
+            </figure>
+            <figure class="tall"><img src="assets/me360-plotter-square.jpg" alt="Two stacked stages forming the X-Y plotter, with a square drawn on the board." loading="lazy" width="900" height="1200"><figcaption>Two stages stacked, drawing a square.</figcaption></figure>
+          </div>
           <h4>Drawing, then cutting</h4>
           <div class="gallery">
             <figure class="wide">
@@ -1100,14 +1113,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
             </figure>
             <figure class="tall"><img src="assets/me360-toolpath-robot.svg" alt="Generated toolpath for the robot-arm sticker." loading="lazy"><figcaption>Toolpath for the robot arm.</figcaption></figure>
           </div>
-          <h4>Where it started: a foam-board plotter</h4>
-          <p>Before any aluminum, the team built a one-axis stage &mdash; a stepper turning an 8&nbsp;mm lead screw that drives a carriage along a foam-board base &mdash; then stacked two of them into an X&ndash;Y plotter run from Arduino and fed G-code made in F-Engrave. The foam flexed, and the motors had enough torque to knock the stages out of line, so the team slowed them until drawings held and moved to extrusion for the cutter.</p>
-          <div class="gallery">
-            <figure class="wide"><img src="assets/me360-plotter-sketch.jpg" alt="Hand sketch of the linear stage: stepper motor, 8 mm lead screw, 2.5-inch carriage and an end bearing." loading="lazy" width="1400" height="471"><figcaption>First sketch: stepper, 8&nbsp;mm lead screw, carriage, bearing.</figcaption></figure>
-            <figure class="tall"><img src="assets/me360-plotter-stage.jpg" alt="The one-axis foam-board linear stage with its stepper motor." loading="lazy" width="900" height="1200"><figcaption>One-axis stage.</figcaption></figure>
-            <figure class="tall"><img src="assets/me360-plotter-square.jpg" alt="Two stacked stages forming the X-Y plotter, with a square drawn on the board." loading="lazy" width="900" height="1200"><figcaption>Two stages stacked, drawing a square.</figcaption></figure>
-          </div>
-          <p class="credit">Team project, four people. Several photos and both drawing videos come from teammate Samuel Smith&rsquo;s <a href="https://samuelibsmith.github.io/engme360.html" target="_blank" rel="noopener">ME&nbsp;360 course portfolio</a>.</p>
+          <p class="credit">Team project, four people. Several photos, the one-axis video and both drawing videos come from teammate Samuel Smith&rsquo;s <a href="https://samuelibsmith.github.io/engme360.html" target="_blank" rel="noopener">ME&nbsp;360 course portfolio</a>.</p>
         </div>
         <button type="button" class="btn open-file" data-open="sticker-cutter">Photos &amp; video &rarr;</button>
       </article>
@@ -1237,7 +1243,13 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
       <div>
         <h3>Mechanical</h3>
         <ul class="chips">
-          <li>SolidWorks</li><li>Onshape</li><li>AutoCAD</li><li>Machine components</li><li>Linkage synthesis</li><li>3D printing</li><li>Tolerancing</li><li>Design for manufacture</li>
+          <li>SolidWorks</li><li>SolidWorks Motion</li><li>Onshape</li><li>AutoCAD</li><li>Machine components</li><li>Linkage synthesis</li><li>Tolerancing</li><li>Design for manufacture</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fabrication</h3>
+        <ul class="chips">
+          <li>CNC milling</li><li>CNC lathe</li><li>Laser cutting</li><li>Waterjet</li><li>Welding</li><li>Casting</li><li>Injection molding</li><li>Thermoforming</li><li>3D printing</li><li>Measurement</li>
         </ul>
       </div>
       <div>
@@ -1276,7 +1288,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         </div>
         <div>
           <h4 style="font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0;font-weight:500;">Shop</h4>
-          <p style="margin:0;color:var(--ink-2);">Cleared for BU&rsquo;s Engineering Product Innovation Center (EPIC) &mdash; shop safety training, 3D printing and laser cutting.</p>
+          <p style="margin:0;color:var(--ink-2);">Cleared for BU&rsquo;s Engineering Product Innovation Center (EPIC). Manufacturing Processes (ME&nbsp;358) put me through twelve weekly EPIC labs: CNC milling, CNC lathe, laser cutting, sheet-metal waterjet, welding, casting, injection molding and thermoforming, measurement, fastening and secondary operations. The lab project was a multi-part assembly: a laser-cut red back and clear handle, a white block, and a brass knob turned on the CNC lathe.</p>
         </div>
       </div>
     </div>
