@@ -326,6 +326,31 @@
             <figure><img src="__ASSET:me360-cart-underside.jpg__" alt="The underside of the cart: the gear motor in the middle and the two axles in red mounts." loading="lazy" width="800" height="1200"><figcaption>Underneath: the gear motor and axles.</figcaption></figure>
           </div>
 
+          <h4>The team&rsquo;s CAD</h4>
+          <p>We modeled the cart in Onshape: the 5.9&nbsp;in spoked wheel with a 4.064&nbsp;mm bore for the axle, a U-shaped carriage that holds the drive axle in two bearing blocks and lines up the gear, and the base plate. We imported an Arduino Uno model to place the plate&rsquo;s mounting holes. In the assembly the wheels spin on revolute mates, and a gear relation links the drive.</p>
+          <div class="gallery">
+            <figure class="wide"><img src="__ASSET:me360-cart-cad-assembly.jpg__" alt="Onshape assembly: the base plate, two spoked wheels, the axle and the gear-side carriage." loading="lazy" width="940" height="620"><figcaption>The carriage assembly: plate, wheels, axle and carriage.</figcaption></figure>
+            <figure class=""><img src="__ASSET:me360-cart-cad-wheel.jpg__" alt="The spoked wheel part in Onshape, with a raised hub and the axle bore." loading="lazy" width="560" height="560"><figcaption>Spoked wheel with a raised hub.</figcaption></figure>
+            <figure class=""><img src="__ASSET:me360-cart-cad-carriage.jpg__" alt="The U-shaped wheel carriage bracket with a bearing block at each end." loading="lazy" width="620" height="470"><figcaption>Wheel carriage, gear side.</figcaption></figure>
+            <figure class="wide">
+              <video controls muted playsinline preload="none" width="1280" height="464"><source src="__ASSET:me360-cart-cad-animation.mp4__" type="video/mp4"></video>
+              <figcaption>Motion animation: the cart carries the bar 10&nbsp;ft and back.</figcaption>
+            </figure>
+          </div>
+          <div class="parts-wrap"><table class="parts">
+            <thead><tr><th>Part</th><th>Qty</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Spoked wheel, 5.9&nbsp;in</td><td>4</td><td>Sized from the tipping math, with a 4.064&nbsp;mm bore for the axle</td></tr>
+              <tr><td>Axle</td><td>2</td><td>Joins each pair of wheels so they turn together</td></tr>
+              <tr><td>Wheel carriage (gear side)</td><td>1</td><td>U-bracket with two bearing blocks; holds the drive axle and lines up the gear</td></tr>
+              <tr><td>Base plate</td><td>1</td><td>The deck, with mounting holes laid out from the imported Arduino model</td></tr>
+              <tr><td>Gear motor with encoder</td><td>1</td><td>Drives the wheels; the encoder tells the Arduino where the cart is</td></tr>
+              <tr><td>Arduino Uno + motor driver</td><td>1</td><td>Runs the speed profile and the proportional controller</td></tr>
+              <tr><td>Bar, 8020 1010, 12&nbsp;in</td><td>1</td><td>Stands loose on the deck and must not tip</td></tr>
+            </tbody>
+          </table></div>
+          <p class="credit">CAD by our team. The screenshots and the animation come from teammate <a href="https://abdias1224.github.io/" target="_blank" rel="noopener">Abdias Fuentes&rsquo;s portfolio</a>, which also has the SolidWorks files.</p>
+
           <h4>The control code</h4>
           <p>The Arduino runs the same kind of profile as the simulator: speed up at a set share of the tipping limit, cruise if the motor tops out, brake, pause, and come back. Every 10&nbsp;ms it reads the wheel encoder, works out where the cart is and how fast it&rsquo;s going, and compares that with where the plan says it should be. The motor command is the planned speed, plus a push to speed up or brake on time, plus proportional corrections for position and speed:</p>
 <pre class="eq">u = vT + TAU·aT        // plan + push to speed up or brake
@@ -421,16 +446,20 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         </ul>
         <div class="more" hidden>
           <h4>Part one: the foam-board plotter</h4>
-          <p>The sticker cutter started as a warm-up exercise: a two-axis plotter that redraws any picture. Our group designed and built one axis, a stepper turning an 8&nbsp;mm lead screw that drives a carriage along a foam-board base, and drove it by hand from the Arduino IDE. Then we joined our stage to another group&rsquo;s to get two-axis motion, with the paper riding on the bottom stage and the pen on the top one. A picture goes through F-Engrave to become G-code, and the plotter draws it.</p>
+          <p>The sticker cutter started as a warm-up exercise: a two-axis plotter that redraws any picture. Each group designed and built one axis: a stepper turning an 8&nbsp;mm lead screw through a flexible coupling, with a brass nut fixed inside the carriage. The nut can&rsquo;t spin, so when the screw turns the carriage travels in a straight line, and a pillow-block bearing holds the far end of the screw. We drove our stage by hand from the Arduino IDE through a stepper-driver shield.</p>
+          <p>The rule on our whiteboard: the motor shaft, the lead-screw nut and the bearing have to sit at the same height (d<sub>1</sub>&nbsp;=&nbsp;d&nbsp;=&nbsp;d<sub>2</sub>). Get it wrong and the screw bends and the carriage binds.</p>
+          <p>Then we joined our stage to another group&rsquo;s for two-axis motion: the bottom stage moves the paper, and the top stage carries the pen in a mount on a third motor. We started by typing G-code moves by hand to draw squares, then ran pictures through F-Engrave to turn them into G-code the plotter could draw on its own.</p>
           <p>The brief allowed only foam board, a pen mount sized by the course, and two class periods from parts to drawing. The foam flexed, and the motors had enough torque to knock the stages out of line, so we slowed them down until the drawings held. That&rsquo;s why the sticker cutter moved to aluminum extrusion.</p>
           <div class="gallery">
             <figure class="wide"><img src="__ASSET:me360-plotter-sketch.jpg__" alt="Hand sketch of the linear stage: stepper motor, 8 mm lead screw, 2.5-inch carriage and an end bearing." loading="lazy" width="1400" height="471"><figcaption>First sketch: stepper, 8&nbsp;mm lead screw, carriage, bearing.</figcaption></figure>
-            <figure class="tall"><img src="__ASSET:me360-plotter-stage.jpg__" alt="The one-axis foam-board linear stage with its stepper motor." loading="lazy" width="900" height="1200"><figcaption>One-axis stage.</figcaption></figure>
+            <figure class="wide"><img src="__ASSET:me360-plotter-whiteboard.jpg__" alt="Whiteboard sketch of the linear stage with side views and the alignment rule d1 = d = d2." loading="lazy" width="820" height="420"><figcaption>The whiteboard plan, with the alignment rule d<sub>1</sub>&nbsp;=&nbsp;d&nbsp;=&nbsp;d<sub>2</sub>.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-plotter-wired.jpg__" alt="One foam-board linear stage wired to an Arduino with a red stepper-driver shield." loading="lazy" width="1050" height="1400"><figcaption>One stage, wired to the Arduino and driver shield.</figcaption></figure>
             <figure class="tall">
               <video controls muted playsinline loop preload="none" poster="__ASSET:me360-plotter-1axis.jpg__" width="540" height="960"><source src="__ASSET:me360-plotter-1axis.mp4__" type="video/mp4"></video>
               <figcaption>Our axis, driven by hand from the Arduino IDE.</figcaption>
             </figure>
-            <figure class="tall"><img src="__ASSET:me360-plotter-square.jpg__" alt="Two stacked stages forming the X-Y plotter, with a square drawn on the board." loading="lazy" width="900" height="1200"><figcaption>Two stages stacked, drawing a square.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-plotter-xy.jpg__" alt="The two-axis plotter on aluminum extrusions next to the squares it drew, with a laptop sending G-code." loading="lazy" width="1050" height="1400"><figcaption>Two stages crossed, next to the squares they drew.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-plotter-pen.jpg__" alt="The pen drawing a square on the two-axis plotter." loading="lazy" width="1050" height="1400"><figcaption>The pen drawing a square from G-code.</figcaption></figure>
           </div>
           <h4>Drawing, then cutting</h4>
           <div class="gallery">
@@ -446,6 +475,18 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
               <img src="__ASSET:me360-toolpath-terrier.svg__" alt="Generated toolpath for the terrier sticker: hatch lines for the fill and an offset outline for the cut." loading="lazy">
               <figcaption>Toolpath: hatch fill, then the offset cut line.</figcaption>
             </figure>
+            <figure class="tall">
+              <video controls muted playsinline preload="none" poster="__ASSET:me360-cutter-gear-outline.jpg__" width="720" height="1280"><source src="__ASSET:me360-cutter-gear-outline.mp4__" type="video/mp4"></video>
+              <figcaption>Tracing a gear outline with the pen.</figcaption>
+            </figure>
+            <figure class="tall">
+              <video controls muted playsinline preload="none" poster="__ASSET:me360-cutter-both-axes.jpg__" width="720" height="1280"><source src="__ASSET:me360-cutter-both-axes.mp4__" type="video/mp4"></video>
+              <figcaption>Both axes at once: the bed slides while the head runs along the gantry.</figcaption>
+            </figure>
+            <figure class="tall">
+              <video controls muted playsinline preload="none" poster="__ASSET:me360-cutter-gear-closeup.jpg__" width="720" height="1280"><source src="__ASSET:me360-cutter-gear-closeup.mp4__" type="video/mp4"></video>
+              <figcaption>Close-up of the head drawing a gear pair.</figcaption>
+            </figure>
           </div>
           <h4>How it works</h4>
           <ul>
@@ -455,20 +496,56 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
             <li>Constraints from the brief: at least 2.5 degrees of freedom, built on 2020 extrusion, small enough to fit in a large bag.</li>
           </ul>
           <h4>Build</h4>
+          <p>We modeled every part in Onshape, cut the 2020 aluminum extrusion to length on EPIC&rsquo;s cold saw, and bolted the frame onto an MDF base. The printed parts take M3 threaded inserts, so the machine could come apart and go back together as often as tuning needed without stripping the plastic.</p>
           <div class="gallery">
+            <figure class="tall"><img src="__ASSET:me360-cutter-coldsaw.jpg__" alt="Cutting a length of 2020 aluminum extrusion on the cold saw in EPIC." loading="lazy" width="1050" height="1400"><figcaption>Cutting 2020 extrusion on the cold saw.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-cutter-gantry.jpg__" alt="The first gantry: two uprights on the MDF base with the beam, printed end plates and the first tool carriage." loading="lazy" width="1050" height="1400"><figcaption>The first gantry on the MDF base.</figcaption></figure>
             <figure class="tall"><img src="__ASSET:me360-frame-build.jpg__" alt="The aluminum frame with red 3D-printed mounts going together on a workbench." loading="lazy" width="576" height="1024"><figcaption>Frame going together on the bench.</figcaption></figure>
             <figure class="tall"><img src="__ASSET:me360-belt-mount.jpg__" alt="Close-up of a red 3D-printed motor mount with a toothed belt and pulley on the aluminum extrusion." loading="lazy" width="913" height="1200"><figcaption>Printed motor mount, belt and pulley.</figcaption></figure>
-            <figure class="tall"><img src="__ASSET:me360-sticker-axes.jpg__" alt="X and Y axes assembled with the motor mount and carriage fitted, design open on a tablet behind." loading="lazy" width="675" height="1200"><figcaption>X and Y axes with the carriage fitted.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-cutter-ybed.jpg__" alt="The bed frame with the first printed bed, the stepper motor and the belt." loading="lazy" width="788" height="1400"><figcaption>The bed frame, with the first printed bed, motor and belt.</figcaption></figure>
             <figure class="tall"><img src="__ASSET:me360-sticker-bed.jpg__" alt="The moving bed: the red base plate riding on aluminum extrusion rails." loading="lazy" width="900" height="1200"><figcaption>The base plate I designed, on the moving bed.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-sticker-axes.jpg__" alt="X and Y axes assembled with the motor mount and carriage fitted, design open on a tablet behind." loading="lazy" width="675" height="1200"><figcaption>X and Y axes with the carriage fitted.</figcaption></figure>
             <figure class="tall">
               <video controls muted playsinline loop preload="none" poster="__ASSET:me360-axis-test.jpg__" width="576" height="768"><source src="__ASSET:me360-axis-test.mp4__" type="video/mp4"></video>
               <figcaption>First aluminum axis under power.</figcaption>
             </figure>
+            <figure class="tall"><img src="__ASSET:me360-cutter-assembly.jpg__" alt="The complete machine with the gantry mounted over the bed." loading="lazy" width="1050" height="1400"><figcaption>Full assembly, wired for the first test drawings.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-cutter-final.jpg__" alt="The final build with the revised grey bed and the pen-and-knife tool head." loading="lazy" width="1050" height="1400"><figcaption>The final build: revised bed, pen-and-knife head.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-cutter-toolhead.jpg__" alt="Close-up of the pen and knife holder over the bed." loading="lazy" width="788" height="1400"><figcaption>The pen and knife holder over the bed.</figcaption></figure>
             <figure class="tall"><img src="__ASSET:me360-toolpath-robot.svg__" alt="Generated toolpath for the robot-arm sticker." loading="lazy"><figcaption>Toolpath for the robot arm.</figcaption></figure>
           </div>
-          <p class="credit">Team project, four people. Several photos, the one-axis video and both drawing videos come from teammate Samuel Smith&rsquo;s <a href="https://samuelibsmith.github.io/engme360.html" target="_blank" rel="noopener">ME&nbsp;360 course portfolio</a>.</p>
+          <h4>Parts and materials</h4>
+          <div class="parts-wrap"><table class="parts">
+            <thead><tr><th>Part</th><th>How it&rsquo;s made</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>2020 aluminum extrusion</td><td>Cut on the cold saw</td><td>Frame, bed rails, gantry uprights and beam</td></tr>
+              <tr><td>Bed / base plate<span class="mine">my part</span></td><td>3D printed</td><td>Carries the sticker sheet under the tool</td></tr>
+              <tr><td>Belt holders<span class="mine">my part</span></td><td>3D printed</td><td>Tie the belts to the bed and the gantry carriage</td></tr>
+              <tr><td>Pen + knife holder</td><td>3D printed</td><td>Holds both tools on the moving head</td></tr>
+              <tr><td>Tool-lift motor mount</td><td>3D printed</td><td>Holds the motor that raises and lowers the tool</td></tr>
+              <tr><td>Idler pulley mount</td><td>3D printed</td><td>Holds the free pulley at the far end of a belt</td></tr>
+              <tr><td>End caps and feet</td><td>3D printed</td><td>Join the extrusions and keep the uprights square</td></tr>
+              <tr><td>NEMA&nbsp;17 stepper motors</td><td>Purchased</td><td>Drive both axes and the tool lift</td></tr>
+              <tr><td>Timing belts and pulleys</td><td>Purchased</td><td>Turn motor rotation into straight-line motion</td></tr>
+              <tr><td>M3 threaded inserts and screws</td><td>Purchased</td><td>Reusable threads in the printed parts</td></tr>
+              <tr><td>MDF base board</td><td>Cut from sheet</td><td>Stiff, flat foundation for the whole machine</td></tr>
+            </tbody>
+          </table></div>
+          <h4>What tuning taught us</h4>
+          <p>The first test drawings had an outline and a few widely spaced fill lines. Each round of tuning tightened the hatching, until the machine went from simple gears to detailed characters.</p>
+          <ul>
+            <li><b>Belt tension shows up right away</b> as wobbly lines and gaps in the shading.</li>
+            <li><b>Design it to come apart.</b> Threaded inserts and end caps let us adjust the machine over and over.</li>
+            <li><b>Fix it in CAD first.</b> Revising the bed and the motor mount in Onshape before reprinting saved print time and filament.</li>
+          </ul>
+          <div class="gallery">
+            <figure class="tall"><img src="__ASSET:me360-cutter-tests-progress.jpg__" alt="Gear test drawings from early sparse fill lines to dense, even shading." loading="lazy" width="788" height="1400"><figcaption>Gear tests, from sparse lines to even shading.</figcaption></figure>
+            <figure class="tall"><img src="__ASSET:me360-cutter-tests-characters.jpg__" alt="Gear and character drawings from later runs." loading="lazy" width="788" height="1400"><figcaption>Later runs: gears and characters.</figcaption></figure>
+            <figure class="wide"><img src="__ASSET:me360-cutter-tests-all.jpg__" alt="The full set of the team's test drawings." loading="lazy" width="1050" height="1400"><figcaption>The full set of test drawings.</figcaption></figure>
+          </div>
+          <p class="credit">Team project, four people. Many of the photos and videos here come from my teammates&rsquo; ME&nbsp;360 portfolios: <a href="https://samuelibsmith.github.io/engme360.html" target="_blank" rel="noopener">Samuel Smith</a> and <a href="https://abdias1224.github.io/" target="_blank" rel="noopener">Abdias Fuentes</a>.</p>
         </div>
-        <button type="button" class="btn open-file" data-open="sticker-cutter">Photos &amp; video &rarr;</button>
+        <button type="button" class="btn open-file" data-open="sticker-cutter">Build photos, video &amp; parts &rarr;</button>
       </article>
 
       <article class="card" id="rc-boat">
